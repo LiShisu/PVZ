@@ -1,0 +1,71 @@
+#include "map.h"
+
+Map::Map()
+{
+    dragOver = false;
+    setAcceptDrops(true);//打开拖放事件
+}
+
+QRectF Map::boundingRect() const
+{
+    return QRectF(-369, -235, 738, 470);
+}
+
+void Map::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget)
+{
+    Q_UNUSED(painter)
+    Q_UNUSED(option)
+    Q_UNUSED(widget)
+    // painter->setPen(Qt::black);
+    // painter->drawRect(boundingRect());
+}
+
+void Map::dragEnterEvent(QGraphicsSceneDragDropEvent *event)
+{
+    if (event->mimeData()->hasText())
+    {
+        event->setAccepted(true);// 允许拖放操作继续
+        dragOver = true;// 标记当前处于拖放悬停状态
+        update();// 触发界面重绘（用于视觉反馈）
+    }
+    /*
+     *event->mimeData()：
+     *获取拖放操作中携带的数据，数据以 MIME 类型（如文本、图像、URL 等）封装。
+     *hasText()：
+     *判断拖动的数据是否包含文本（例如纯文本、富文本或 URL）。
+     */
+    else
+        event->setAccepted(false);
+    //setAccepted(false)：
+    // 拒绝拖放操作，拖动图标会显示“禁止”符号（🚫），用户无法在此区域释放数据。
+}
+
+void Map::dragLeaveEvent(QGraphicsSceneDragDropEvent *event)
+{
+    Q_UNUSED(event);
+    dragOver = false;
+    update();
+}
+
+void Map::dropEvent(QGraphicsSceneDragDropEvent *event)
+{
+    dragOver = false;
+    if (event->mimeData()->hasText())
+    {
+        QString s = event->mimeData()->text();
+        QPointF pos = mapToScene(event->pos());
+        pos.setX((int(pos.x()) - 249) / 82 * 82 + 290);
+        pos.setY((int(pos.y()) - 81) / 98 * 98 + 130);
+        if (s == "Shovel")
+        {
+            Shovel *shovel = qgraphicsitem_cast<Shovel *>(scene()->items(QPointF(830, 15))[0]);
+            shovel->removePlant(pos);
+        }
+        else
+        {
+            Shop *shop = qgraphicsitem_cast<Shop *>(scene()->items(QPointF(300, 15))[0]);
+            shop->addPlant(s, pos);
+        }
+    }
+    update();
+}

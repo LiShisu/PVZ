@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>audio/awooga.mp3</file>
+        <file>audio/Mountains.mp3</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,32 @@
+#ifndef ZOMBIE_H
+#define ZOMBIE_H
+
+#include <QGraphicsScene>
+#include <QGraphicsItem>
+#include <QPainter>
+#include <QMovie>
+
+class Zombie : public QGraphicsItem
+{
+public:
+    int hp;//血量
+    int atk;//攻击
+    int state;//状态（0行走/1攻击/2死亡)
+    qreal speed;//qreal类似double
+    enum { Type = UserType + 2};
+    //为自定义的图形项分配唯一的类型标识符，以便在场景中识别不同类型的图形项
+    //植物为1，僵尸为2
+    Zombie();
+    ~Zombie() override;
+    QRectF boundingRect() const override;
+    void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
+    bool collidesWithItem(const QGraphicsItem *other, Qt::ItemSelectionMode mode) const override;
+    int type() const override;
+    void setMovie(QString path);
+    void setHead(QString path);
+protected:
+    QMovie *movie;
+    QMovie *head;
+};
+
+#endif // ZOOMBIE_H
