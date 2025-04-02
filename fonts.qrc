@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/">
+        <file>fonts/PublicPixel.otf</file>
+    </qresource>
+</RCC>

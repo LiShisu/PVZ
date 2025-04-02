@@ -25,7 +25,10 @@ void Shop::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWid
     Q_UNUSED(widget)
     painter->drawPixmap(QRect(-270, -45, 540, 90), QPixmap(":/images/ChooserBackground.png"));
     QFont font;
-    font.setPointSizeF(15);
+    int fontId = QFontDatabase::addApplicationFont(":/fonts/PublicPixel.otf");
+    QStringList fontFamilies = QFontDatabase::applicationFontFamilies(fontId);
+    font.setPointSizeF(10);
+    font.setFamily(fontFamilies[0]);
     painter->setFont(font);
     painter->setPen(*new QColor(0,0,0));
     painter->drawText(QRectF(-255, 18, 50, 22), Qt::AlignCenter, QString::number(sun));

@@ -86,6 +86,7 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 
 RESOURCES += \
     audio.qrc \
+    fonts.qrc \
     images.qrc
 
 RC_ICONS += \

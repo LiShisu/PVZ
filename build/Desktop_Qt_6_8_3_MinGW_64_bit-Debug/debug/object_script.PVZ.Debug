@@ -24,5 +24,6 @@ debug/conezombie.o
 debug/footballzombie.o
 debug/screenzombie.o
 debug/qrc_audio.o
+debug/qrc_fonts.o
 debug/qrc_images.o
 debug/moc_mainwindow.o

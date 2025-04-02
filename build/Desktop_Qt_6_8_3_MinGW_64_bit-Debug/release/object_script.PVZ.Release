@@ -24,5 +24,6 @@ release/conezombie.o
 release/footballzombie.o
 release/screenzombie.o
 release/qrc_audio.o
+release/qrc_fonts.o
 release/qrc_images.o
 release/moc_mainwindow.o

@@ -313,6 +313,7 @@ Makefile: ../../PVZ.pro ../../../../Qt6.8.3/6.8.3/mingw_64/mkspecs/win32-g++/qma
 		../../../../Qt6.8.3/6.8.3/mingw_64/lib/Qt6EntryPoint.prl \
 		../../../../Qt6.8.3/6.8.3/mingw_64/mkspecs/features/build_pass.prf \
 		../../audio.qrc \
+		../../fonts.qrc \
 		../../images.qrc
 	$(QMAKE) -o Makefile ../../PVZ.pro -spec win32-g++ CONFIG+=debug CONFIG+=qml_debug
 ../../../../Qt6.8.3/6.8.3/mingw_64/mkspecs/features/spec_pre.prf:
@@ -558,6 +559,7 @@ Makefile: ../../PVZ.pro ../../../../Qt6.8.3/6.8.3/mingw_64/mkspecs/win32-g++/qma
 ../../../../Qt6.8.3/6.8.3/mingw_64/lib/Qt6EntryPoint.prl:
 ../../../../Qt6.8.3/6.8.3/mingw_64/mkspecs/features/build_pass.prf:
 ../../audio.qrc:
+../../fonts.qrc:
 ../../images.qrc:
 qmake: FORCE
 	@$(QMAKE) -o Makefile ../../PVZ.pro -spec win32-g++ CONFIG+=debug CONFIG+=qml_debug
