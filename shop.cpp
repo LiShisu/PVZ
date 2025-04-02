@@ -1,4 +1,5 @@
 #include "shop.h"
+#include "map.h"
 
 Shop::Shop()
 {
@@ -53,6 +54,7 @@ void Shop::addPlant(QString s, QPointF pos)
     foreach (QGraphicsItem *item, items)
         if (item->type() == Plant::Type)
             return;
+    Map* m = qgraphicsitem_cast<Map*>(scene()->items(QPointF(618, 326)).at(0));
     sun -= Card::cost[Card::map[s]];
     Plant *plant = nullptr;
     switch (Card::map[s])
@@ -72,8 +74,10 @@ void Shop::addPlant(QString s, QPointF pos)
     case 6:
         plant = new Repeater; break;
     }
+    if (plant == nullptr) return;
     plant->setPos(pos);
     scene()->addItem(plant);
+    m->setPosZ(plant,pos);
     QList<QGraphicsItem *> child = childItems();
     foreach (QGraphicsItem *item, child)
     {

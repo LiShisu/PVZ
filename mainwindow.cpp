@@ -132,8 +132,12 @@ void MainWindow::addZombie()
             zombie = new ScreenZombie;
         else
             zombie = new FootballZombie;
-        zombie->setPos(1028, 130 + 98 * i);
+        QPointF pos(1028, 130 + 98 * i);
+        zombie->setPos(pos);
+        Map* m = qgraphicsitem_cast<Map*>(scene->items(QPointF(618, 326)).at(0));
+        m->setPosZ(zombie,pos);
         scene->addItem(zombie);
+        update();
     }
 }
 
@@ -149,7 +153,10 @@ void MainWindow::check()
         foreach (QGraphicsItem *item, items)
             if (item->type() == Zombie::Type && item->x() < 200)
             {
-                scene->addPixmap(QPixmap(":/images/ZombiesWon.png"))->setPos(336, 92);
+                QPixmap lose(":/images/ZombiesWon.png");
+                QGraphicsItem *item = scene->addPixmap(lose);
+                item->setPos(336, 92);
+                item->setZValue(101);
                 scene->advance();
                 timer->stop();
                 button->setFlag(false);

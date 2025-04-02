@@ -4,6 +4,7 @@ Map::Map()
 {
     dragOver = false;
     setAcceptDrops(true);//打开拖放事件
+    setZValue(0);
 }
 
 QRectF Map::boundingRect() const
@@ -75,4 +76,27 @@ void Map::dropEvent(QGraphicsSceneDragDropEvent *event)
         }
     }
     update();
+}
+
+void Map::setPosZ(QGraphicsItem* item ,QPointF pos){
+    if (item->type()==Zombie::Type){
+        switch (qRound(pos.y())) {
+        case ONE:item->setZValue(2);break;
+        case TWO:item->setZValue(4);break;
+        case THREE:item->setZValue(6);break;
+        case FOUR:item->setZValue(8);break;
+        case FIVE:item->setZValue(10);break;
+
+        default:break;}
+    }else if (item->type()==Plant::Type) {
+        switch (qRound(pos.y())) {
+        case ONE:item->setZValue(1);break;
+        case TWO:item->setZValue(3);break;
+        case THREE:item->setZValue(5);break;
+        case FOUR:item->setZValue(7);break;
+        case FIVE:item->setZValue(9);break;
+
+        default:break;}
+
+    }
 }

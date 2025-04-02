@@ -11,6 +11,7 @@ Sun::Sun()
     movie = new QMovie(":/images/Sun.gif");
     movie->start();
     setAcceptedMouseButtons(Qt::LeftButton);
+    setZValue(100);
 }
 
 Sun::Sun(QPointF pos)
@@ -23,6 +24,7 @@ Sun::Sun(QPointF pos)
     movie = new QMovie(":/images/Sun.gif");
     movie->start();
     setAcceptedMouseButtons(Qt::LeftButton);
+    setZValue(100);
 }
 
 Sun::~Sun()

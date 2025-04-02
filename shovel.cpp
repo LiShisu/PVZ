@@ -34,6 +34,8 @@ void Shovel::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
     QImage image(":/images/Shovel.png");
     mime->setText("Shovel");
     mime->setImageData(image);
+    QPixmap emptyCurser(1,1);
+    drag->setDragCursor(emptyCurser,Qt::MoveAction);
     drag->setMimeData(mime);
     drag->setPixmap(QPixmap::fromImage(image).scaled(70, 70));
     drag->setHotSpot(QPoint(35, 35));

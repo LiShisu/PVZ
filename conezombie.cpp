@@ -5,7 +5,7 @@ ConeZombie::ConeZombie()
     hp = 640;
     atk = 100 * 33 / 1000;
     speed = 80.0 * 33 / 1000 / 4.7;
-    setMovie(":/images/ConeZombieWalk.gif");
+    setMovie(":/images/ConeheadZombie.gif");
 }
 
 void ConeZombie::advance(int phase)
