@@ -50,7 +50,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     view->setRenderHint(QPainter::Antialiasing);
     //作用：启用抗锯齿渲染，使绘制的图形边缘更平滑。
     //效果：提高图形的视觉质量，但可能会增加一些计算开销。
-    view->setBackgroundBrush(QPixmap(":/images/Background.jpg"));
+    view->setBackgroundBrush(QPixmap(":/images/map0.jpg"));
     view->setCacheMode(QGraphicsView::CacheBackground);
     //作用：启用背景缓存，减少每次绘制时的重绘开销。
     //效果：提高性能，特别是在背景复杂的场景中。
@@ -62,7 +62,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     //效果：定时器超时时，场景中的所有项都会调用 advance 方法，更新它们的状态。
     connect(timer, &QTimer::timeout, this, &MainWindow::addZombie);
     connect(timer, &QTimer::timeout, this, &MainWindow::check);
-    connect(sound, &QMediaPlayer::positionChanged, [&](qint64 position)
+    connect(sound, &QMediaPlayer::positionChanged, this, [&](qint64 position)
             {
                 if (position >= sound->duration())
                 {

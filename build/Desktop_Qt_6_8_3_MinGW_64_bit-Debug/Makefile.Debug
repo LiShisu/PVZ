@@ -203,56 +203,67 @@ compiler_rcc_clean:
 debug/qrc_audio.cpp: ../../audio.qrc \
 		../../../../Qt6.8.3/6.8.3/mingw_64/bin/rcc.exe \
 		../../audio/Mountains.mp3 \
-		../../audio/awooga.mp3
+		../../audio/awooga.mp3 \
+		../../audio/Grazy\ Dave.mp3
 	'D:\Qt6.8.3\6.8.3\mingw_64\bin\rcc.exe' -name audio --no-zstd ../../audio.qrc -o debug/qrc_audio.cpp
 
 debug/qrc_images.cpp: ../../images.qrc \
 		../../../../Qt6.8.3/6.8.3/mingw_64/bin/rcc.exe \
 		../../images/Repeater.png \
 		../../images/CherryBomb.gif \
+		../../images/BucketheadZombieAttack.gif \
+		../../images/card_sunflower.png \
 		../../images/ZombieWalk2.gif \
+		../../images/ExplosionSpudow.gif \
 		../../images/ZombieAttack.gif \
 		../../images/Boom.gif \
-		../../images/BucketZombieAttack.gif \
-		../../images/PeaSnow.png \
-		../../images/Burn.gif \
+		../../images/card_cherrybomb.png \
+		../../images/PotatoMine_mashed.gif \
 		../../images/WallNut.png \
 		../../images/FootballZombieAttack.gif \
 		../../images/SunFlower.png \
-		../../images/ConeZombieAttack.gif \
-		../../images/WallNut1.gif \
+		../../images/StartButton.png \
+		../../images/ScreenDoorZombieAttack.gif \
+		../../images/ConeheadZombieAttack.gif \
+		../../images/ChooserBackground.png \
 		../../images/PotatoMine.png \
-		../../images/ShovelBank.png \
+		../../images/BucketheadZombie_0.gif \
 		../../images/ZombiesWon.png \
-		../../images/Card.png \
-		../../images/BucketZombieWalk.gif \
 		../../images/Peashooter.gif \
+		../../images/map0.jpg \
 		../../images/ZombieHead.gif \
 		../../images/PotatoMine.gif \
+		../../images/card_peashooter.png \
 		../../images/ZombieDie.gif \
-		../../images/Shop.png \
 		../../images/Shovel.png \
+		../../images/ConeheadZombie.gif \
 		../../images/ZombieWalk1.gif \
+		../../images/car.png \
+		../../images/ConeheadZombie_0.gif \
 		../../images/SnowPea.png \
 		../../images/FootballZombieWalk.gif \
 		../../images/Repeater.gif \
 		../../images/SnowPea.gif \
-		../../images/ScreenZombieAttack.gif \
-		../../images/Pea.png \
-		../../images/WallNut2.gif \
-		../../images/Peashooter.png \
+		../../images/PeaNormal_0.png \
 		../../images/PotatoMine1.gif \
-		../../images/LawnMower.png \
-		../../images/ConeZombieWalk.gif \
+		../../images/Peashooter.png \
 		../../images/WallNut.gif \
+		../../images/card_wallnut.png \
 		../../images/Button.png \
 		../../images/Sun.gif \
+		../../images/card_potatomine.png \
 		../../images/ScreenZombieWalk.gif \
+		../../images/card_snowpea.png \
+		../../images/PeaIce_0.png \
 		../../images/SunFlower.gif \
-		../../images/PotatoMineBomb.gif \
+		../../images/shovelSlot.png \
+		../../images/Wallnut_cracked1.gif \
+		../../images/Wallnut_cracked2.gif \
 		../../images/FootballZombieDie.gif \
-		../../images/Background.jpg \
-		../../images/CherryBomb.png
+		../../images/BucketheadZombie.gif \
+		../../images/card_repeater.png \
+		../../images/CherryBomb.png \
+		../../images/BoomDie.gif
 	'D:\Qt6.8.3\6.8.3\mingw_64\bin\rcc.exe' -name images --no-zstd ../../images.qrc -o debug/qrc_images.cpp
 
 compiler_moc_predefs_make_all: debug/moc_predefs.h
@@ -467,12 +478,15 @@ debug/moc_mainwindow.cpp: ../../mainwindow.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtWidgets/qscrollarea.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtWidgets/qabstractscrollarea.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtWidgets/qframe.h \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/QSoundEffect \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qsoundeffect.h \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/QMediaPlayer \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qmediaplayer.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtmultimediaglobal.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtmultimedia-config.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtmultimediaexports.h \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtaudio.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qaudio.h \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/QAudioOutput \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qaudiooutput.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtCore/QTimer \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtCore/qtimer.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtCore/qbasictimer.h \
@@ -703,12 +717,15 @@ debug/main.o: ../../main.cpp ../../../../../../Qt6.8.3/6.8.3/mingw_64/include/Qt
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtWidgets/qscrollarea.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtWidgets/qabstractscrollarea.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtWidgets/qframe.h \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/QSoundEffect \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qsoundeffect.h \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/QMediaPlayer \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qmediaplayer.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtmultimediaglobal.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtmultimedia-config.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtmultimediaexports.h \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtaudio.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qaudio.h \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/QAudioOutput \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qaudiooutput.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtCore/QTimer \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtCore/qtimer.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtCore/qbasictimer.h
@@ -5121,8 +5138,7 @@ debug/pea.o: ../../pea.cpp ../../pea.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtGui/QPainter \
 		../../zombie.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtWidgets/QGraphicsScene \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtGui/QMovie \
-		../../plant.h
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtGui/QMovie
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug/pea.o ../../pea.cpp
 
 debug/card.o: ../../card.cpp ../../card.h \
@@ -10339,12 +10355,15 @@ debug/mainwindow.o: ../../mainwindow.cpp ../../mainwindow.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtWidgets/qscrollarea.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtWidgets/qabstractscrollarea.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtWidgets/qframe.h \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/QSoundEffect \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qsoundeffect.h \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/QMediaPlayer \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qmediaplayer.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtmultimediaglobal.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtmultimedia-config.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtmultimediaexports.h \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtaudio.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qaudio.h \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/QAudioOutput \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qaudiooutput.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtCore/QTimer \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtCore/qtimer.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtCore/qbasictimer.h \
@@ -10708,18 +10727,15 @@ debug/mainwindow.o: ../../mainwindow.cpp ../../mainwindow.h \
 		../../basiczombie.h \
 		../../shovel.h \
 		../../button.h \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/QMediaPlayer \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qmediaplayer.h \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtaudio.h \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/QSoundEffect \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qsoundeffect.h \
 		../../map.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtWidgets/QGraphicsSceneDragDropEvent \
 		../../mower.h \
 		../../conezombie.h \
 		../../bucketzombie.h \
 		../../screenzombie.h \
-		../../footballzombie.h \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/QAudioOutput \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qaudiooutput.h
+		../../footballzombie.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug/mainwindow.o ../../mainwindow.cpp
 
 debug/button.o: ../../button.cpp ../../button.h \
@@ -11826,9 +11842,7 @@ debug/mower.o: ../../mower.cpp ../../mower.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtGui/QPainter \
 		../../zombie.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtWidgets/QGraphicsScene \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtGui/QMovie \
-		../../plant.h \
-		../../pea.h
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtGui/QMovie
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug/mower.o ../../mower.cpp
 
 debug/bucketzombie.o: ../../bucketzombie.cpp ../../bucketzombie.h \

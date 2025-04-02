@@ -31,7 +31,7 @@ void CherryBomb::advance(int phase)
             if (zombie->hp <= 0)
             {
                 zombie->state = 3;
-                zombie->setMovie(":/images/Burn.gif");
+                zombie->setMovie(":/images/BoomDie.gif");
             }
         }
     }

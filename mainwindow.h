@@ -23,7 +23,6 @@ public:
     void check();
 private:
     QMediaPlayer *sound;
-    //QMediaPlayer *introPlayer;
     QAudioOutput *audioOutput;
     QTimer *timer;
     QGraphicsScene *scene;

@@ -56,6 +56,13 @@ void Map::dropEvent(QGraphicsSceneDragDropEvent *event)
         QPointF pos = mapToScene(event->pos());
         pos.setX((int(pos.x()) - 249) / 82 * 82 + 290);
         pos.setY((int(pos.y()) - 81) / 98 * 98 + 130);
+        /*目的：将释放位置对齐到游戏地图的 种植网格（类似植物大战僵尸的格子）。
+         * 计算逻辑（以 X 坐标为例）：
+         * int(pos.x()) - 249：减去网格起始偏移量（249 是第一个格子的左边界）。
+         * / 82：计算横向格子索引（每个格子宽 82 像素）。
+         * * 82 + 290：重新对齐到格子中心（290 是修正后的起始位置）。
+         * Y 坐标同理：纵向格子高度为 98 像素，起始偏移量为 81，修正后为 130。
+        */
         if (s == "Shovel")
         {
             Shovel *shovel = qgraphicsitem_cast<Shovel *>(scene()->items(QPointF(830, 15))[0]);

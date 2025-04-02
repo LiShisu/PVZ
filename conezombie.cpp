@@ -33,14 +33,17 @@ void ConeZombie::advance(int phase)
         if (state != 1)
         {
             state = 1;
-            setMovie(":/images/ConeZombieAttack.gif");
+            setMovie(":/images/ConeheadZombieAttack.gif");
         }
         return;
     }
     if (state)
     {
         state = 0;
-        setMovie(":/images/ConeZombieWalk.gif");
+        if (rand() % 2)
+            setMovie(":/images/ConeheadZombie.gif");
+        else
+            setMovie(":/images/ConeheadZombie_0.gif");
     }
     setX(x() - speed);
 }

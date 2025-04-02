@@ -33,7 +33,7 @@ void ScreenZombie::advance(int phase)
         if (state != 1)
         {
             state = 1;
-            setMovie(":/images/ScreenZombieAttack.gif");
+            setMovie(":/images/ScreenDoorZombieAttack.gif");
         }
         return;
     }

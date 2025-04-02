@@ -33,14 +33,18 @@ void BucketZombie::advance(int phase)
         if (state != 1)
         {
             state = 1;
-            setMovie(":/images/BucketZombieAttack.gif");
+            setMovie(":/images/BucketheadZombieAttack.gif");
         }
         return;
     }
     if (state)
     {
         state = 0;
-        setMovie(":/images/BucketZombieWalk.gif");
+        if (rand() % 2)
+            setMovie(":/images/BucketheadZombie.gif");
+        else
+            setMovie(":/images/BucketheadZombie_0.gif");
+
     }
     setX(x() - speed);
 }

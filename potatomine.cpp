@@ -34,7 +34,8 @@ void PotatoMine::advance(int phase)
         if (!items.isEmpty())
         {
             state = 2;
-            setMovie(":/images/PotatoMineBomb.gif");
+            setMovie(":/images/PotatoMine_mashed.gif");
+            setMovie(":/images/ExplosionSpudow.gif");
             foreach (QGraphicsItem *item, items)
             {
                 Zombie *zombie = qgraphicsitem_cast<Zombie *>(item);

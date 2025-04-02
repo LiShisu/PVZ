@@ -17,11 +17,11 @@ void WallNut::advance(int phase)
     else if (hp <= 1333 && state != 2)
     {
         state = 2;
-        setMovie(":/images/WallNut2.gif");
+        setMovie(":/images/Wallnut_cracked2.gif");
     }
     else if (1333 < hp && hp <= 2667 && state != 1)
     {
         state = 1;
-        setMovie(":/images/WallNut1.gif");
+        setMovie(":/images/Wallnut_cracked1.gif");
     }
 }

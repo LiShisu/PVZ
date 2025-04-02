@@ -10,7 +10,7 @@ Shop::Shop()
     {
         card = new Card(Card::name[i]);
         card->setParentItem(this);
-        card->setPos(-157 + 65 * i, -2);
+        card->setPos(-160 + 65 * i, -2);
     }
 }
 
@@ -23,11 +23,12 @@ void Shop::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWid
 {
     Q_UNUSED(option)
     Q_UNUSED(widget)
-    painter->drawPixmap(QRect(-270, -45, 540, 90), QPixmap(":/images/Shop.png"));
+    painter->drawPixmap(QRect(-270, -45, 540, 90), QPixmap(":/images/ChooserBackground.png"));
     QFont font;
     font.setPointSizeF(15);
     painter->setFont(font);
-    painter->drawText(QRectF(-255, 18, 65, 22), Qt::AlignCenter, QString::number(sun));
+    painter->setPen(*new QColor(0,0,0));
+    painter->drawText(QRectF(-255, 18, 50, 22), Qt::AlignCenter, QString::number(sun));
     painter->drawPoint(-220, 0);
 }
 
