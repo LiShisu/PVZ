@@ -60,7 +60,7 @@ void Card::mousePressEvent(QGraphicsSceneMouseEvent *event)
 {
     Q_UNUSED(event)
     if (counter < cool[map[text]])
-        event->setAccepted(false);
+        event->accept();
     Shop *shop = qgraphicsitem_cast<Shop *>(parentItem());
     /*
      * (1) parentItem()
@@ -75,7 +75,7 @@ void Card::mousePressEvent(QGraphicsSceneMouseEvent *event)
      *
      */
     if (cost[map[text]] > shop->sun)
-        event->setAccepted(false);
+        event->ignore();
     setCursor(Qt::ArrowCursor);
 }
 
@@ -100,7 +100,7 @@ void Card::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
     QMimeData *mime = new QMimeData;
     QImage image(":/images/" + text + ".png");
     mime->setText(text);
-    mime->setImageData(image);
+    //mime->setImageData(image);
     /*
      * 作用：通过 QMimeData 存储拖拽传递的数据，支持文本和图像格式。
      * 关键点：
@@ -112,6 +112,8 @@ void Card::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
     drag->setMimeData(mime);
     drag->setPixmap(QPixmap::fromImage(image));
     drag->setHotSpot(QPoint(35, 35));
+    QPixmap emptyCurser(1,1);
+    drag->setDragCursor(emptyCurser,Qt::MoveAction);
     /*
      * setPixmap：定义拖拽过程中跟随鼠标的缩略图（通常为卡片的小尺寸图像）。
      * setHotSpot：设置缩略图的热点（即鼠标位置与缩略图的偏移）。

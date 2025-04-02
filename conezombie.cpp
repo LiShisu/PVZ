@@ -40,10 +40,7 @@ void ConeZombie::advance(int phase)
     if (state)
     {
         state = 0;
-        if (rand() % 2)
-            setMovie(":/images/ConeheadZombie.gif");
-        else
-            setMovie(":/images/ConeheadZombie_0.gif");
+        setMovie(":/images/ConeheadZombie.gif");
     }
     setX(x() - speed);
 }

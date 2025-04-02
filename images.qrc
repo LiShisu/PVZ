@@ -41,8 +41,6 @@
         <file>images/car.png</file>
         <file>images/PeaNormal_0.png</file>
         <file>images/PeaIce_0.png</file>
-        <file>images/ExplosionSpudow.gif</file>
-        <file>images/PotatoMine_mashed.gif</file>
         <file>images/ScreenDoorZombieAttack.gif</file>
         <file>images/ChooserBackground.png</file>
         <file>images/shovelSlot.png</file>
@@ -55,5 +53,6 @@
         <file>images/SunFlower.png</file>
         <file>images/WallNut.png</file>
         <file>images/CherryBomb.png</file>
+        <file>images/PotatoMineBomb.gif</file>
     </qresource>
 </RCC>

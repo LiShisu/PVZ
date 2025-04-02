@@ -24,9 +24,9 @@ void Map::dragEnterEvent(QGraphicsSceneDragDropEvent *event)
 {
     if (event->mimeData()->hasText())
     {
-        event->setAccepted(true);// 允许拖放操作继续
+        event->accept();// 允许拖放操作继续
         dragOver = true;// 标记当前处于拖放悬停状态
-        update();// 触发界面重绘（用于视觉反馈）
+        //update();// 触发界面重绘（用于视觉反馈）
     }
     /*
      *event->mimeData()：
@@ -35,7 +35,7 @@ void Map::dragEnterEvent(QGraphicsSceneDragDropEvent *event)
      *判断拖动的数据是否包含文本（例如纯文本、富文本或 URL）。
      */
     else
-        event->setAccepted(false);
+        event->ignore();
     //setAccepted(false)：
     // 拒绝拖放操作，拖动图标会显示“禁止”符号（🚫），用户无法在此区域释放数据。
 }

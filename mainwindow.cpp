@@ -97,6 +97,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
 MainWindow::~MainWindow()
 {
     delete sound;
+    delete audioOutput;
     delete timer;
     delete scene;
     delete view;
@@ -140,6 +141,7 @@ void MainWindow::check()
 {
     static int time = 1 * 1000 / 33;
     static int counter = 0;
+    Button* button = qgraphicsitem_cast<Button *>(scene->items(QPointF(970, 20)).at(0));
     if (++counter >= time)
     {
         counter = 0;
@@ -150,6 +152,9 @@ void MainWindow::check()
                 scene->addPixmap(QPixmap(":/images/ZombiesWon.png"))->setPos(336, 92);
                 scene->advance();
                 timer->stop();
+                button->setFlag(false);
+                sound->setSource(QUrl("qrc:/losemusic.mp3"));
+                sound->play();
                 return;
             }
     }

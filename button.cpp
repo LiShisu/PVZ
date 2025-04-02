@@ -4,6 +4,7 @@ Button::Button(QMediaPlayer *s, QTimer *t)
 {
     sound = s;
     timer = t;
+    flag = true;
 }
 
 QRectF Button::boundingRect() const
@@ -27,6 +28,7 @@ void Button::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QW
 
 void Button::mousePressEvent(QGraphicsSceneMouseEvent *event)
 {
+    if (flag == false) return;
     if (event->button() == Qt::LeftButton)
     {
         if (timer->isActive())
@@ -41,4 +43,8 @@ void Button::mousePressEvent(QGraphicsSceneMouseEvent *event)
         }
     }
     update();
+}
+
+void Button::setFlag(bool flag){
+    this->flag = flag;
 }

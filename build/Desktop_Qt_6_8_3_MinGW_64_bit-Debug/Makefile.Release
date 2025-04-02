@@ -206,6 +206,7 @@ release/qrc_audio.cpp: ../../audio.qrc \
 		../../../../Qt6.8.3/6.8.3/mingw_64/bin/rcc.exe \
 		../../audio/Mountains.mp3 \
 		../../audio/awooga.mp3 \
+		../../audio/losemusic.mp3 \
 		../../audio/Grazy\ Dave.mp3
 	'D:\Qt6.8.3\6.8.3\mingw_64\bin\rcc.exe' -name audio --no-zstd ../../audio.qrc -o release/qrc_audio.cpp
 
@@ -221,11 +222,9 @@ release/qrc_images.cpp: ../../images.qrc \
 		../../images/BucketheadZombieAttack.gif \
 		../../images/card_sunflower.png \
 		../../images/ZombieWalk2.gif \
-		../../images/ExplosionSpudow.gif \
 		../../images/ZombieAttack.gif \
 		../../images/Boom.gif \
 		../../images/card_cherrybomb.png \
-		../../images/PotatoMine_mashed.gif \
 		../../images/WallNut.png \
 		../../images/FootballZombieAttack.gif \
 		../../images/SunFlower.png \
@@ -267,6 +266,7 @@ release/qrc_images.cpp: ../../images.qrc \
 		../../images/Wallnut_cracked1.gif \
 		../../images/Wallnut_cracked2.gif \
 		../../images/FootballZombieDie.gif \
+		../../images/PotatoMineBomb.gif \
 		../../images/BucketheadZombie.gif \
 		../../images/card_repeater.png \
 		../../images/CherryBomb.png \
