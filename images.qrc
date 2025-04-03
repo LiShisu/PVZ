@@ -54,5 +54,6 @@
         <file>images/WallNut.png</file>
         <file>images/CherryBomb.png</file>
         <file>images/PotatoMineBomb.gif</file>
+        <file>images/PVZ.ico</file>
     </qresource>
 </RCC>

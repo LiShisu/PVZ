@@ -26,57 +26,58 @@ DEFINES += QT_DEPRECATED_WARNINGS
 CONFIG += c++11
 
 SOURCES += \
-        main.cpp \
-    sunflower.cpp \
-    zombie.cpp \
-    plant.cpp \
-    wallnut.cpp \
-    basiczombie.cpp \
-    peashooter.cpp \
-    other.cpp \
-    pea.cpp \
-    card.cpp \
-    shop.cpp \
-    sun.cpp \
-    cherrybomb.cpp \
-    repeater.cpp \
-    map.cpp \
-    shovel.cpp \
-    snowpea.cpp \
-    potatomine.cpp \
+    main.cpp \
     mainwindow.cpp \
-    button.cpp \
-    mower.cpp \
-    bucketzombie.cpp \
-    conezombie.cpp \
-    footballzombie.cpp \
-    screenzombie.cpp
+    plantCPP/sunflower.cpp \
+    plantCPP/plant.cpp \
+    plantCPP/wallnut.cpp \
+    plantCPP/peashooter.cpp \
+    plantCPP/cherrybomb.cpp \
+    plantCPP/repeater.cpp \
+    plantCPP/snowpea.cpp \
+    plantCPP/potatomine.cpp \
+    zombieCPP/zombie.cpp \
+    zombieCPP/basiczombie.cpp \
+    zombieCPP/bucketzombie.cpp \
+    zombieCPP/conezombie.cpp \
+    zombieCPP/footballzombie.cpp \
+    zombieCPP/screenzombie.cpp \
+    otherCPP/other.cpp \
+    otherCPP/pea.cpp \
+    otherCPP/card.cpp \
+    otherCPP/shop.cpp \
+    otherCPP/sun.cpp \
+    otherCPP/map.cpp \
+    otherCPP/shovel.cpp \
+    otherCPP/button.cpp \
+    otherCPP/mower.cpp
+
 
 HEADERS += \
-    sunflower.h \
-    zombie.h \
-    plant.h \
-    wallnut.h \
-    basiczombie.h \
-    peashooter.h \
-    other.h \
-    pea.h \
-    card.h \
-    shop.h \
-    sun.h \
-    cherrybomb.h \
-    repeater.h \
-    map.h \
-    shovel.h \
-    snowpea.h \
-    potatomine.h \
     mainwindow.h \
-    button.h \
-    mower.h \
-    bucketzombie.h \
-    conezombie.h \
-    footballzombie.h \
-    screenzombie.h
+    plantH/sunflower.h \
+    plantH/plant.h \
+    plantH/wallnut.h \
+    plantH/peashooter.h \
+    plantH/cherrybomb.h \
+    plantH/repeater.h \
+    plantH/snowpea.h \
+    plantH/potatomine.h \
+    zombieH/zombie.h \
+    zombieH/bucketzombie.h \
+    zombieH/conezombie.h \
+    zombieH/footballzombie.h \
+    zombieH/basiczombie.h \
+    zombieH/screenzombie.h \
+    otherH/other.h \
+    otherH/pea.h \
+    otherH/card.h \
+    otherH/shop.h \
+    otherH/sun.h \
+    otherH/map.h \
+    otherH/shovel.h \
+    otherH/button.h \
+    otherH/mower.h
 
 
 # Default rules for deployment.
