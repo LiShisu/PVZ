@@ -6,6 +6,10 @@ FootballZombie::FootballZombie()
     hp = 1670;
     atk = 100 * 33 / 1000;
     speed = 80.0 * 33 / 1000 / 2.5;
+    // 新增速度概率判定（30%概率减速）
+    if (rand() % 10 < 5) {  // 10%概率对应 <1，30%对应 <3,S0%对应5
+        speed *= 0.5;       // 速度变为50%
+    }
     setMovie(":/images/FootballZombieWalk.gif");
 }
 

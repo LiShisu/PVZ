@@ -2,7 +2,6 @@
 #define BUCKETZOMBIE_H
 
 #include "zombie.h"
-#include "../plantH/plant.h"
 
 class BucketZombie : public Zombie
 {

@@ -55,5 +55,9 @@
         <file>images/CherryBomb.png</file>
         <file>images/PotatoMineBomb.gif</file>
         <file>images/PVZ.ico</file>
+        <file>images/FlagZombie1.gif</file>
+        <file>images/FlagZombieAttack.gif</file>
+        <file>images/FlagZombieLostHead.gif</file>
+        <file>images/FlagZombie.gif</file>
     </qresource>
 </RCC>

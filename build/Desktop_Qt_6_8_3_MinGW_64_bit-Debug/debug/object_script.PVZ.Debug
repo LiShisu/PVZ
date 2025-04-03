@@ -8,6 +8,7 @@ debug/cherrybomb.o
 debug/repeater.o
 debug/snowpea.o
 debug/potatomine.o
+debug/flagzombie.o
 debug/zombie.o
 debug/basiczombie.o
 debug/bucketzombie.o

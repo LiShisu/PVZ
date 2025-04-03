@@ -7,11 +7,11 @@
 #include "zombieH/basiczombie.h"
 #include "zombieH/conezombie.h"
 #include "zombieH/bucketzombie.h"
+#include "zombieH/flagzombie.h"
 #include "zombieH/screenzombie.h"
 #include "zombieH/footballzombie.h"
 #include <QMediaPlayer>
 #include <QAudioOutput>
-
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
 {
     srand(uint(QTime(0,0,0).secsTo(QTime::currentTime())));// C++ 标准库中的一个函数，用于设置随机数生成器的种子（seed）
@@ -124,6 +124,8 @@ void MainWindow::addZombie()
         Zombie *zombie;
         if (type < 40)
             zombie = new BasicZombie;
+        else if (type < 55)
+            zombie = new FlagZombie;
         else if (type < 70)
             zombie = new ConeZombie;
         else if (type < 80)
