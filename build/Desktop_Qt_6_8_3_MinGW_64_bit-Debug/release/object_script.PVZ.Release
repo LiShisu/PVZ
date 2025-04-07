@@ -9,6 +9,7 @@ release/repeater.o
 release/snowpea.o
 release/potatomine.o
 release/flagzombie.o
+release/newspaperzombie.o
 release/zombie.o
 release/basiczombie.o
 release/bucketzombie.o

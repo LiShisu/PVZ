@@ -8,6 +8,7 @@
 #include "zombieH/conezombie.h"
 #include "zombieH/bucketzombie.h"
 #include "zombieH/flagzombie.h"
+#include "zombieH/newspaperzombie.h"
 #include "zombieH/screenzombie.h"
 #include "zombieH/footballzombie.h"
 #include <QMediaPlayer>
@@ -122,8 +123,10 @@ void MainWindow::addZombie()
         int type = rand() % 100;
         int i = rand() % 5;
         Zombie *zombie;
-        if (type < 40)
+        if (type < 30)
             zombie = new BasicZombie;
+        else if (type < 40)
+            zombie = new NewsPaperZombie;
         else if (type < 55)
             zombie = new FlagZombie;
         else if (type < 70)

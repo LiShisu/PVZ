@@ -9,6 +9,7 @@ debug/repeater.o
 debug/snowpea.o
 debug/potatomine.o
 debug/flagzombie.o
+debug/newspaperzombie.o
 debug/zombie.o
 debug/basiczombie.o
 debug/bucketzombie.o

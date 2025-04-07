@@ -10,11 +10,7 @@ FlagZombie::FlagZombie()
     if (rand() % 10 < 3) {  // 10%概率对应 <1，30%对应 <3
         speed *= 0.6;       // 速度变为50%
     }
-
-    if (rand() % 2)
-        setMovie(":/images/FlagZombie1.gif");
-    else
-        setMovie(":/images/FlagZombie.gif");
+       setMovie(":/images/FlagZombie.gif");
 }
 
 void FlagZombie::advance(int phase)
@@ -60,10 +56,7 @@ void FlagZombie::advance(int phase)
     if (state)
     {
         state = 0;//0行走
-        if (rand() % 2)
-            setMovie(":/images/FlagZombie1.gif");
-        else
-            setMovie(":/images/FlagZombie.gif");
+        setMovie(":/images/FlagZombie.gif");
     }
     setX(x() - speed);
 }
