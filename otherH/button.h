@@ -3,10 +3,10 @@
 
 #include <QTimer>
 #include <QSoundEffect>
-#include "other.h"
+#include "basicButton.h"
 #include <QMediaPlayer>
 
-class Button : public Other
+class Button : public BasicButton
 {
 public:
     Button(QMediaPlayer *s, QTimer *t);

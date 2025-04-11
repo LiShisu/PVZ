@@ -1,15 +1,23 @@
 #include "../otherH/shop.h"
-#include "../otherH/map.h"
+#include "otherH/map.h"
+#include "otherH/plantChoose.h"
 
 Shop::Shop()
 {
     sun = 200;
     counter = 0;
     time = int(7.0 * 1000 / 33);
+}
+
+Shop::Shop(QList<Card*> c){
+    sun = 200;
+    counter = 0;
+    time = int(7.0 * 1000 / 33);
+    this->cards = c;
     Card *card = nullptr;
-    for (int i = 0; i < Card::name.size(); ++i)
+    for (int i = 0; i < cards.size(); ++i)
     {
-        card = new Card(Card::name[i]);
+        card = new Card(*cards[i]);
         card->setParentItem(this);
         card->setPos(-160 + 65 * i, -2);
     }
@@ -55,9 +63,9 @@ void Shop::addPlant(QString s, QPointF pos)
         if (item->type() == Plant::Type)
             return;
     Map* m = qgraphicsitem_cast<Map*>(scene()->items(QPointF(618, 326)).at(0));
-    sun -= Card::cost[Card::map[s]];
+    sun -= PlantChoose::cost[PlantChoose::map[s]];
     Plant *plant = nullptr;
-    switch (Card::map[s])
+    switch (PlantChoose::map[s])
     {
     case 0:
         plant = new SunFlower; break;
@@ -73,6 +81,8 @@ void Shop::addPlant(QString s, QPointF pos)
         plant = new PotatoMine; break;
     case 6:
         plant = new Repeater; break;
+    case 7:
+        plant = new DoomShroom; break;
     }
     if (plant == nullptr) return;
     plant->setPos(pos);

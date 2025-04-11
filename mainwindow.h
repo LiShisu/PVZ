@@ -19,13 +19,16 @@ public:
      * 单参数构造函数：通常用于单参数构造函数，以避免意外的类型转换。
      */
     ~MainWindow() override;
-    void addZombie();
-    void check();
+public slots:
+    void changeScene();
+    //void addZombie();
+    //void check();
 private:
-    QMediaPlayer *sound;
-    QAudioOutput *audioOutput;
-    QTimer *timer;
+    //QMediaPlayer *sound;
+    //QAudioOutput *audioOutput;
+    //QTimer *timer;
     QGraphicsScene *scene;
+    //QGraphicsScene *scene1;
     QGraphicsView *view;
 };
 

@@ -17,7 +17,7 @@ public:
     //为自定义的图形项分配唯一的类型标识符，以便在场景中识别不同类型的图形项
     //植物为1，僵尸为2
     Zombie();
-    ~Zombie() override;
+    virtual ~Zombie() override;
     QRectF boundingRect() const override;
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
     bool collidesWithItem(const QGraphicsItem *other, Qt::ItemSelectionMode mode) const override;

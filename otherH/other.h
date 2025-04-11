@@ -2,14 +2,15 @@
 #define OTHER_H
 
 #include <QGraphicsItem>
-#include <QtWidgets>
 #include <QPainter>
+#include <QtWidgets>
 
 class Other : public QGraphicsItem
 {
 public:
     enum { Type = UserType + 3};
     Other();
+    virtual ~Other();
     int type() const override;
 };
 

@@ -10,7 +10,7 @@ PotatoMine::PotatoMine()
 
 QRectF PotatoMine::boundingRect() const
 {
-    return state == 2 ? QRectF(-75, -75, 150, 150) : Plant::boundingRect();
+    return state == 2 ? QRectF(-70, -70, 140, 140) : Plant::boundingRect();
 }
 
 void PotatoMine::advance(int phase)

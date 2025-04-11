@@ -1,22 +1,38 @@
 #include "../otherH/card.h"
 #include "../otherH/shop.h"
 
-const QMap<QString, int> Card::map = {{"SunFlower", 0}, {"Peashooter", 1}, {"CherryBomb", 2}, {"WallNut", 3},
-                                      {"SnowPea", 4}, {"PotatoMine", 5}, {"Repeater", 6}};
-const QVector<QString> Card::name = {"SunFlower", "Peashooter", "CherryBomb", "WallNut",
-                                     "SnowPea", "PotatoMine", "Repeater"};
-const QVector<int> Card::cost = {50, 100, 150, 50, 175, 25, 200};
-const QVector<int> Card::cool = {227, 227, 606, 606, 227, 606, 227};
-
+/*
 Card::Card(QString s)
 {
     text = s;
     counter = 0;
+    state = 0;
+    //setSelected(false);
+    setFlag(QGraphicsItem::ItemIsSelectable, true);
+}
+*/
+
+Card::Card(QString s, int cost, int cool){
+    text = s;
+    this->cost = cost;
+    this->cool = cool;
+    counter = 0;
+    state = 0;
+    //setSelected(false);
+    setFlag(QGraphicsItem::ItemIsSelectable, true);
+}
+
+Card::Card(const Card& other){
+    text = other.text;
+    cost = other.cost;
+    cool = other.cool;
+    counter = 0;
+    state = 1;
 }
 
 QRectF Card::boundingRect() const
 {
-    return QRectF(-50, -30, 100, 60);
+    return QRectF(-45, -30, 100, 60);
 }
 
 void Card::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget)
@@ -32,18 +48,27 @@ void Card::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWid
     painter->setPen(Qt::NoPen);
     //painter->setPen(*new QColor(0,0,0));
     //painter->drawText(-30, 60, QString().asprintf("%3d", cost[map[text]]));
-    if (counter < cool[map[text]])
+
+    if (state == 0){
+        if (!isSelected()) return;
+        QBrush brush(QColor(0, 0, 0, 100));
+        painter->setBrush(brush);
+        painter->drawRect(QRectF(-32, -45, 67, 95));
+        return;
+    }//选中卡片
+
+    if (counter < cool)
     {
         QBrush brush(QColor(0, 0, 0, 200));
         painter->setBrush(brush);
-        painter->drawRect(QRectF(-32, -45, 67, 92 * (1 - qreal(counter) / cool[map[text]])));
-    }
+        painter->drawRect(QRectF(-32, -45, 67, 92 * (1 - qreal(counter) / cool)));
+    }//冷却
     Shop *shop = qgraphicsitem_cast<Shop *>(parentItem());
-    if (cost[map[text]] > shop->sun){
+    if (cost > shop->sun){
         QBrush brush(QColor(0, 0, 0, 100));
         painter->setBrush(brush);
         painter->drawRect(QRectF(-32, -45, 67, 92));
-    }
+    }//小于阳光数量
 
 }
 
@@ -52,15 +77,23 @@ void Card::advance(int phase)
     if (!phase)
         return;
     update();
-    if (counter < cool[map[text]])
+    if (state == 0) return;
+    if (counter < cool)
         ++counter;
 }
 
 void Card::mousePressEvent(QGraphicsSceneMouseEvent *event)
 {
+    if (state == 0){
+        setSelected(!isSelected());
+        return;
+    }
+
     Q_UNUSED(event)
-    if (counter < cool[map[text]])
+    if (counter < cool)
         event->accept();
+    //event->accept()：用于标记事件已被处理，阻止事件传播到其他对象。
+    //事件传播：未被标记为已处理的事件会继续传播到父组件。
     Shop *shop = qgraphicsitem_cast<Shop *>(parentItem());
     /*
      * (1) parentItem()
@@ -74,13 +107,15 @@ void Card::mousePressEvent(QGraphicsSceneMouseEvent *event)
      * 如果父项不是 Shop 类型，返回 nullptr。
      *
      */
-    if (cost[map[text]] > shop->sun)
+    if (cost > shop->sun)
         event->ignore();
     setCursor(Qt::ArrowCursor);
 }
 
 void Card::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
 {
+    if (state == 0) return;
+
     if (QLineF(event->screenPos(), event->buttonDownScreenPos(Qt::LeftButton)).length()
             < QApplication::startDragDistance())
         return;
@@ -127,4 +162,8 @@ void Card::mouseReleaseEvent(QGraphicsSceneMouseEvent *event)
 {
     Q_UNUSED(event)
     setCursor(Qt::ArrowCursor);
+}
+
+void Card::setState(int state){
+    this->state = state;
 }

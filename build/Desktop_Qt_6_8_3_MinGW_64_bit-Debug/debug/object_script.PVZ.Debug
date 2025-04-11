@@ -1,5 +1,8 @@
 debug/main.o
 debug/mainwindow.o
+debug/basicButton.o
+debug/startButton.o
+debug/doomShroom.o
 debug/sunflower.o
 debug/plant.o
 debug/wallnut.o
@@ -8,6 +11,7 @@ debug/cherrybomb.o
 debug/repeater.o
 debug/snowpea.o
 debug/potatomine.o
+debug/scenePlay.o
 debug/zombie.o
 debug/basiczombie.o
 debug/bucketzombie.o
@@ -22,8 +26,10 @@ debug/sun.o
 debug/map.o
 debug/shovel.o
 debug/button.o
+debug/plantChoose.o
 debug/mower.o
 debug/qrc_audio.o
 debug/qrc_fonts.o
 debug/qrc_images.o
 debug/moc_mainwindow.o
+debug/moc_scenePlay.o

@@ -25,7 +25,7 @@ void Map::dragEnterEvent(QGraphicsSceneDragDropEvent *event)
 {
     if (event->mimeData()->hasText())
     {
-        event->accept();// 允许拖放操作继续
+        event->accept();// 拦截当此event向更高组件传递
         dragOver = true;// 标记当前处于拖放悬停状态
         //update();// 触发界面重绘（用于视觉反馈）
     }
@@ -43,6 +43,7 @@ void Map::dragEnterEvent(QGraphicsSceneDragDropEvent *event)
 
 void Map::dragLeaveEvent(QGraphicsSceneDragDropEvent *event)
 {
+    //event->ignore();
     Q_UNUSED(event);
     dragOver = false;
     update();

@@ -6,6 +6,9 @@
 
 QT       += core gui multimedia
 QT       += multimedia
+# CONFIG += clazy
+# CLANG_ANALYZER_CPP_PATH = clazy-standalone
+# QMAKE_CXXFLAGS += -frtti
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -28,6 +31,9 @@ CONFIG += c++11
 SOURCES += \
     main.cpp \
     mainwindow.cpp \
+    otherCPP/basicButton.cpp \
+    otherCPP/startButton.cpp \
+    plantCPP/doomShroom.cpp \
     plantCPP/sunflower.cpp \
     plantCPP/plant.cpp \
     plantCPP/wallnut.cpp \
@@ -36,6 +42,7 @@ SOURCES += \
     plantCPP/repeater.cpp \
     plantCPP/snowpea.cpp \
     plantCPP/potatomine.cpp \
+    sceneCPP/scenePlay.cpp \
     zombieCPP/zombie.cpp \
     zombieCPP/basiczombie.cpp \
     zombieCPP/bucketzombie.cpp \
@@ -50,11 +57,16 @@ SOURCES += \
     otherCPP/map.cpp \
     otherCPP/shovel.cpp \
     otherCPP/button.cpp \
+    otherCPP/plantChoose.cpp \
     otherCPP/mower.cpp
 
 
 HEADERS += \
     mainwindow.h \
+    otherH/basicButton.h \
+    otherH/plantChoose.h \
+    otherH/startButton.h \
+    plantH/doomShroom.h \
     plantH/sunflower.h \
     plantH/plant.h \
     plantH/wallnut.h \
@@ -63,6 +75,7 @@ HEADERS += \
     plantH/repeater.h \
     plantH/snowpea.h \
     plantH/potatomine.h \
+    sceneH/scenePlay.h \
     zombieH/zombie.h \
     zombieH/bucketzombie.h \
     zombieH/conezombie.h \

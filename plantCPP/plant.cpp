@@ -4,12 +4,13 @@
 Plant::Plant()
 {
     movie = nullptr;
-    atk = counter = state = time = 0;
+    atk = counter = state = time = daytime = 0;
 }
 
 Plant::~Plant()
 {
     delete movie;
+    movie = nullptr;
 }
 
 QRectF Plant::boundingRect() const
@@ -38,7 +39,7 @@ void Plant::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWi
 bool Plant::collidesWithItem(const QGraphicsItem *other, Qt::ItemSelectionMode mode) const
 {
     Q_UNUSED(mode)
-    return other->type() == Zombie::Type && qFuzzyCompare(other->y(), y()) && qAbs(other->x() - x()) < 30;
+    return other->type() == Zombie::Type && qFuzzyCompare(other->y(), y()) && qAbs(x()- other->x() < 40);
 }
 
 int Plant::type() const
@@ -52,4 +53,8 @@ void Plant::setMovie(QString path)
         delete movie;
     movie = new QMovie(path);
     movie->start();
+}
+
+void Plant::setDaytime(int daytime){
+    this->daytime = daytime;
 }

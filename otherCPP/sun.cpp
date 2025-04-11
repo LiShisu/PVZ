@@ -29,8 +29,8 @@ Sun::Sun(QPointF pos)
 
 Sun::~Sun()
 {
-    if (movie)
-        delete movie;
+    delete movie;
+    movie = nullptr;
 }
 
 QRectF Sun::boundingRect() const

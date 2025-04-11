@@ -13,6 +13,9 @@ Zombie::~Zombie()
 {
     delete movie;
     delete head;
+
+    movie = nullptr;
+    head = nullptr;
 }
 
 QRectF Zombie::boundingRect() const

@@ -1,5 +1,8 @@
 release/main.o
 release/mainwindow.o
+release/basicButton.o
+release/startButton.o
+release/doomShroom.o
 release/sunflower.o
 release/plant.o
 release/wallnut.o
@@ -8,6 +11,7 @@ release/cherrybomb.o
 release/repeater.o
 release/snowpea.o
 release/potatomine.o
+release/scenePlay.o
 release/zombie.o
 release/basiczombie.o
 release/bucketzombie.o
@@ -22,8 +26,10 @@ release/sun.o
 release/map.o
 release/shovel.o
 release/button.o
+release/plantChoose.o
 release/mower.o
 release/qrc_audio.o
 release/qrc_fonts.o
 release/qrc_images.o
 release/moc_mainwindow.o
+release/moc_scenePlay.o
