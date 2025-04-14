@@ -38,6 +38,7 @@ SOURCES += \
     plantCPP/potatomine.cpp \
     zombieCPP/flagzombie.cpp \
     zombieCPP/newspaperzombie.cpp \
+    zombieCPP/polevaultingzombie.cpp \
     zombieCPP/zombie.cpp \
     zombieCPP/basiczombie.cpp \
     zombieCPP/bucketzombie.cpp \
@@ -67,6 +68,7 @@ HEADERS += \
     plantH/potatomine.h \
     zombieH/flagzombie.h \
     zombieH/newspaperzombie.h \
+    zombieH/polevaultingzombie.h \
     zombieH/zombie.h \
     zombieH/bucketzombie.h \
     zombieH/conezombie.h \

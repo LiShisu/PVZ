@@ -19,12 +19,35 @@ QRectF Zombie::boundingRect() const
 {
     return QRectF(-80, -100, 200, 140);
 }
-
+void Zombie::startHighlight()
+{
+    isHighlighted = true;
+    highlightTimer.singleShot(150, [this](){
+        isHighlighted = false;
+        update();
+    });
+    update();
+}
 void Zombie::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget)
 {
     Q_UNUSED(option)//告诉编译器忽略未使用的参数（避免警告）
     Q_UNUSED(widget)
     QImage image = movie->currentImage();
+
+    if(isHighlighted) {
+        const int w = image.width();
+        const int h = image.height();
+        for(int i = 0; i < h; ++i) {
+            uchar *line = image.scanLine(i);
+            for(int j = 5; j < w -5; ++j) {
+                const int offset = j << 2; // BGRA格式
+                // 调整颜色通道（黄白色）
+                line[offset + 2] = qMin(255, line[offset + 2] + 80); // 增强红色
+                line[offset + 1] = qMin(255, line[offset + 1] + 60); // 增强绿色
+                line[offset]     = qMax(0,   line[offset] - 40);     // 减弱蓝色
+            }
+        }
+    }
     if (speed < 0.55 && state != 3)
     {
         if (state != 2)
@@ -61,7 +84,6 @@ void Zombie::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QW
         painter->drawImage(QRectF(0, -100, 140, 140), image);
     }
 }
-
 bool Zombie::collidesWithItem(const QGraphicsItem *other, Qt::ItemSelectionMode mode) const
 {
     Q_UNUSED(mode)

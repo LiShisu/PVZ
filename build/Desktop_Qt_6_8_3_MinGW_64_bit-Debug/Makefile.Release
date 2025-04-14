@@ -62,6 +62,7 @@ SOURCES       = ..\..\main.cpp \
 		..\..\plantCPP\potatomine.cpp \
 		..\..\zombieCPP\flagzombie.cpp \
 		..\..\zombieCPP\newspaperzombie.cpp \
+		..\..\zombieCPP\polevaultingzombie.cpp \
 		..\..\zombieCPP\zombie.cpp \
 		..\..\zombieCPP\basiczombie.cpp \
 		..\..\zombieCPP\bucketzombie.cpp \
@@ -92,6 +93,7 @@ OBJECTS       = release/main.o \
 		release/potatomine.o \
 		release/flagzombie.o \
 		release/newspaperzombie.o \
+		release/polevaultingzombie.o \
 		release/zombie.o \
 		release/basiczombie.o \
 		release/bucketzombie.o \
@@ -123,6 +125,7 @@ DIST          =  ..\..\mainwindow.h \
 		..\..\plantH\potatomine.h \
 		..\..\zombieH\flagzombie.h \
 		..\..\zombieH\newspaperzombie.h \
+		..\..\zombieH\polevaultingzombie.h \
 		..\..\zombieH\zombie.h \
 		..\..\zombieH\bucketzombie.h \
 		..\..\zombieH\conezombie.h \
@@ -149,6 +152,7 @@ DIST          =  ..\..\mainwindow.h \
 		..\..\plantCPP\potatomine.cpp \
 		..\..\zombieCPP\flagzombie.cpp \
 		..\..\zombieCPP\newspaperzombie.cpp \
+		..\..\zombieCPP\polevaultingzombie.cpp \
 		..\..\zombieCPP\zombie.cpp \
 		..\..\zombieCPP\basiczombie.cpp \
 		..\..\zombieCPP\bucketzombie.cpp \
@@ -186,10 +190,10 @@ qmake: FORCE
 qmake_all: FORCE
 
 dist:
-	$(ZIP) PVZ.zip $(SOURCES) $(DIST) ..\..\..\..\PVZ.pro ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\spec_pre.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\device_config.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\common\sanitize.conf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\common\gcc-base.conf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\common\g++-base.conf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\win32\windows_vulkan_sdk.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\common\windows-vulkan.conf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\common\g++-win32.conf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\common\windows-desktop.conf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\qconfig.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_ext_freetype.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_ext_libjpeg.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_ext_libpng.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_charts.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_charts_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_chartsqml.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_chartsqml_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_concurrent.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_concurrent_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_core.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_core_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_dbus.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_dbus_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_designer.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_designer_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_designercomponents_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_devicediscovery_support_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_entrypoint_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_example_icons_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_examples_asset_downloader_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_fb_support_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_ffmpegmediapluginimpl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_freetype_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_gui.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_gui_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_harfbuzz_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_help.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_help_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_jpeg_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labsanimation.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labsanimation_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labsfolderlistmodel.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labsfolderlistmodel_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labsplatform.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labsplatform_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labsqmlmodels.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labsqmlmodels_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labssettings.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labssettings_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labssharedimage.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labssharedimage_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labswavefrontmesh.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labswavefrontmesh_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_linguist.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_multimedia.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_multimedia_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_multimediaquick_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_multimediatestlibprivate_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_multimediawidgets.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_multimediawidgets_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_network.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_network_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_opengl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_opengl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_openglwidgets.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_openglwidgets_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_packetprotocol_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_png_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_printsupport.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_printsupport_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qdoccatch_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qdoccatchconversions_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qdoccatchgenerators_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qml.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qml_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlassetdownloader.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlassetdownloader_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlcompiler.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlcompiler_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlcore.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlcore_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmldebug_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmldom_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlintegration.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlintegration_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmllocalstorage.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmllocalstorage_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlls_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlmeta.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlmeta_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlmodels.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlmodels_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlnetwork.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlnetwork_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmltest.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmltest_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmltoolingsettings_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmltyperegistrar_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlworkerscript.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlworkerscript_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlxmllistmodel.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlxmllistmodel_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quick.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quick3dspatialaudio_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quick_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2basic.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2basic_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2basicstyleimpl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2basicstyleimpl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2fluentwinui3styleimpl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2fluentwinui3styleimpl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2fusion.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2fusion_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2fusionstyleimpl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2fusionstyleimpl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2imagine.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2imagine_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2imaginestyleimpl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2imaginestyleimpl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2impl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2impl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2material.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2material_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2materialstyleimpl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2materialstyleimpl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2universal.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2universal_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2universalstyleimpl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2universalstyleimpl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2windowsstyleimpl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2windowsstyleimpl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrolstestutilsprivate_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickdialogs2.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickdialogs2_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickdialogs2quickimpl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickdialogs2quickimpl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickdialogs2utils.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickdialogs2utils_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickeffects_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quicklayouts.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quicklayouts_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickparticles_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickshapes_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quicktemplates2.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quicktemplates2_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quicktestutilsprivate_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickvectorimage.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickvectorimage_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickvectorimagegenerator_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickwidgets.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickwidgets_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_spatialaudio.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_spatialaudio_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_sql.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_sql_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_svg.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_svg_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_svgwidgets.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_svgwidgets_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_testinternals_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_testlib.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_testlib_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_tools_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_uiplugin.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_uitools.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_uitools_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_widgets.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_widgets_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_xml.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_xml_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_zlib_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\qt_functions.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\qt_config.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\win32-g++\qmake.conf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\spec_post.prf .qmake.stash ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\exclusive_builds.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\toolchain.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\default_pre.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\win32\default_pre.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\resolve_config.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\exclusive_builds_post.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\default_post.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\build_pass.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\qml_debug.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\precompile_header.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\warn_on.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\permissions.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\qt.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\resources_functions.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\resources.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\moc.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\win32\opengl.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\uic.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\qmake_use.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\file_copies.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\win32\windows.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\testcase_targets.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\exceptions.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\yacc.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\lex.prf ..\..\PVZ.pro ..\..\audio.qrc ..\..\fonts.qrc ..\..\images.qrc ..\..\..\..\Qt3\6.8.3\mingw_64\lib\Qt6Multimedia.prl ..\..\..\..\Qt3\6.8.3\mingw_64\lib\Qt6Widgets.prl ..\..\..\..\Qt3\6.8.3\mingw_64\lib\Qt6Gui.prl ..\..\..\..\Qt3\6.8.3\mingw_64\lib\Qt6Network.prl ..\..\..\..\Qt3\6.8.3\mingw_64\lib\Qt6Core.prl ..\..\..\..\Qt3\6.8.3\mingw_64\lib\Qt6EntryPoint.prl   ..\..\audio.qrc ..\..\fonts.qrc ..\..\images.qrc ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\data\dummy.cpp ..\..\mainwindow.h ..\..\plantH\sunflower.h ..\..\plantH\plant.h ..\..\plantH\wallnut.h ..\..\plantH\peashooter.h ..\..\plantH\cherrybomb.h ..\..\plantH\repeater.h ..\..\plantH\snowpea.h ..\..\plantH\potatomine.h ..\..\zombieH\flagzombie.h ..\..\zombieH\newspaperzombie.h ..\..\zombieH\zombie.h ..\..\zombieH\bucketzombie.h ..\..\zombieH\conezombie.h ..\..\zombieH\footballzombie.h ..\..\zombieH\basiczombie.h ..\..\zombieH\screenzombie.h ..\..\otherH\other.h ..\..\otherH\pea.h ..\..\otherH\card.h ..\..\otherH\shop.h ..\..\otherH\sun.h ..\..\otherH\map.h ..\..\otherH\shovel.h ..\..\otherH\button.h ..\..\otherH\mower.h  ..\..\main.cpp ..\..\mainwindow.cpp ..\..\plantCPP\sunflower.cpp ..\..\plantCPP\plant.cpp ..\..\plantCPP\wallnut.cpp ..\..\plantCPP\peashooter.cpp ..\..\plantCPP\cherrybomb.cpp ..\..\plantCPP\repeater.cpp ..\..\plantCPP\snowpea.cpp ..\..\plantCPP\potatomine.cpp ..\..\zombieCPP\flagzombie.cpp ..\..\zombieCPP\newspaperzombie.cpp ..\..\zombieCPP\zombie.cpp ..\..\zombieCPP\basiczombie.cpp ..\..\zombieCPP\bucketzombie.cpp ..\..\zombieCPP\conezombie.cpp ..\..\zombieCPP\footballzombie.cpp ..\..\zombieCPP\screenzombie.cpp ..\..\otherCPP\other.cpp ..\..\otherCPP\pea.cpp ..\..\otherCPP\card.cpp ..\..\otherCPP\shop.cpp ..\..\otherCPP\sun.cpp ..\..\otherCPP\map.cpp ..\..\otherCPP\shovel.cpp ..\..\otherCPP\button.cpp ..\..\otherCPP\mower.cpp     
+	$(ZIP) PVZ.zip $(SOURCES) $(DIST) ..\..\..\..\PVZ.pro ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\spec_pre.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\device_config.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\common\sanitize.conf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\common\gcc-base.conf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\common\g++-base.conf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\win32\windows_vulkan_sdk.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\common\windows-vulkan.conf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\common\g++-win32.conf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\common\windows-desktop.conf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\qconfig.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_ext_freetype.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_ext_libjpeg.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_ext_libpng.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_charts.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_charts_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_chartsqml.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_chartsqml_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_concurrent.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_concurrent_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_core.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_core_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_dbus.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_dbus_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_designer.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_designer_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_designercomponents_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_devicediscovery_support_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_entrypoint_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_example_icons_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_examples_asset_downloader_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_fb_support_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_ffmpegmediapluginimpl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_freetype_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_gui.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_gui_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_harfbuzz_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_help.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_help_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_jpeg_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labsanimation.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labsanimation_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labsfolderlistmodel.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labsfolderlistmodel_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labsplatform.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labsplatform_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labsqmlmodels.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labsqmlmodels_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labssettings.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labssettings_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labssharedimage.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labssharedimage_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labswavefrontmesh.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_labswavefrontmesh_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_linguist.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_multimedia.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_multimedia_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_multimediaquick_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_multimediatestlibprivate_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_multimediawidgets.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_multimediawidgets_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_network.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_network_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_opengl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_opengl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_openglwidgets.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_openglwidgets_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_packetprotocol_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_png_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_printsupport.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_printsupport_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qdoccatch_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qdoccatchconversions_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qdoccatchgenerators_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qml.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qml_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlassetdownloader.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlassetdownloader_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlcompiler.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlcompiler_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlcore.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlcore_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmldebug_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmldom_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlintegration.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlintegration_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmllocalstorage.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmllocalstorage_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlls_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlmeta.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlmeta_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlmodels.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlmodels_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlnetwork.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlnetwork_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmltest.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmltest_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmltoolingsettings_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmltyperegistrar_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlworkerscript.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlworkerscript_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlxmllistmodel.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_qmlxmllistmodel_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quick.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quick3dspatialaudio_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quick_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2basic.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2basic_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2basicstyleimpl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2basicstyleimpl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2fluentwinui3styleimpl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2fluentwinui3styleimpl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2fusion.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2fusion_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2fusionstyleimpl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2fusionstyleimpl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2imagine.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2imagine_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2imaginestyleimpl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2imaginestyleimpl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2impl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2impl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2material.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2material_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2materialstyleimpl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2materialstyleimpl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2universal.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2universal_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2universalstyleimpl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2universalstyleimpl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2windowsstyleimpl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrols2windowsstyleimpl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickcontrolstestutilsprivate_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickdialogs2.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickdialogs2_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickdialogs2quickimpl.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickdialogs2quickimpl_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickdialogs2utils.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickdialogs2utils_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickeffects_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quicklayouts.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quicklayouts_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickparticles_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickshapes_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quicktemplates2.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quicktemplates2_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quicktestutilsprivate_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickvectorimage.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickvectorimage_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickvectorimagegenerator_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickwidgets.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_quickwidgets_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_spatialaudio.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_spatialaudio_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_sql.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_sql_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_svg.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_svg_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_svgwidgets.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_svgwidgets_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_testinternals_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_testlib.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_testlib_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_tools_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_uiplugin.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_uitools.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_uitools_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_widgets.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_widgets_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_xml.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_xml_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\modules\qt_lib_zlib_private.pri ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\qt_functions.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\qt_config.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\win32-g++\qmake.conf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\spec_post.prf .qmake.stash ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\exclusive_builds.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\toolchain.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\default_pre.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\win32\default_pre.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\resolve_config.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\exclusive_builds_post.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\default_post.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\build_pass.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\qml_debug.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\precompile_header.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\warn_on.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\permissions.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\qt.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\resources_functions.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\resources.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\moc.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\win32\opengl.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\uic.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\qmake_use.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\file_copies.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\win32\windows.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\testcase_targets.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\exceptions.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\yacc.prf ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\lex.prf ..\..\PVZ.pro ..\..\audio.qrc ..\..\fonts.qrc ..\..\images.qrc ..\..\..\..\Qt3\6.8.3\mingw_64\lib\Qt6Multimedia.prl ..\..\..\..\Qt3\6.8.3\mingw_64\lib\Qt6Widgets.prl ..\..\..\..\Qt3\6.8.3\mingw_64\lib\Qt6Gui.prl ..\..\..\..\Qt3\6.8.3\mingw_64\lib\Qt6Network.prl ..\..\..\..\Qt3\6.8.3\mingw_64\lib\Qt6Core.prl ..\..\..\..\Qt3\6.8.3\mingw_64\lib\Qt6EntryPoint.prl   ..\..\audio.qrc ..\..\fonts.qrc ..\..\images.qrc ..\..\..\..\Qt3\6.8.3\mingw_64\mkspecs\features\data\dummy.cpp ..\..\mainwindow.h ..\..\plantH\sunflower.h ..\..\plantH\plant.h ..\..\plantH\wallnut.h ..\..\plantH\peashooter.h ..\..\plantH\cherrybomb.h ..\..\plantH\repeater.h ..\..\plantH\snowpea.h ..\..\plantH\potatomine.h ..\..\zombieH\flagzombie.h ..\..\zombieH\newspaperzombie.h ..\..\zombieH\polevaultingzombie.h ..\..\zombieH\zombie.h ..\..\zombieH\bucketzombie.h ..\..\zombieH\conezombie.h ..\..\zombieH\footballzombie.h ..\..\zombieH\basiczombie.h ..\..\zombieH\screenzombie.h ..\..\otherH\other.h ..\..\otherH\pea.h ..\..\otherH\card.h ..\..\otherH\shop.h ..\..\otherH\sun.h ..\..\otherH\map.h ..\..\otherH\shovel.h ..\..\otherH\button.h ..\..\otherH\mower.h  ..\..\main.cpp ..\..\mainwindow.cpp ..\..\plantCPP\sunflower.cpp ..\..\plantCPP\plant.cpp ..\..\plantCPP\wallnut.cpp ..\..\plantCPP\peashooter.cpp ..\..\plantCPP\cherrybomb.cpp ..\..\plantCPP\repeater.cpp ..\..\plantCPP\snowpea.cpp ..\..\plantCPP\potatomine.cpp ..\..\zombieCPP\flagzombie.cpp ..\..\zombieCPP\newspaperzombie.cpp ..\..\zombieCPP\polevaultingzombie.cpp ..\..\zombieCPP\zombie.cpp ..\..\zombieCPP\basiczombie.cpp ..\..\zombieCPP\bucketzombie.cpp ..\..\zombieCPP\conezombie.cpp ..\..\zombieCPP\footballzombie.cpp ..\..\zombieCPP\screenzombie.cpp ..\..\otherCPP\other.cpp ..\..\otherCPP\pea.cpp ..\..\otherCPP\card.cpp ..\..\otherCPP\shop.cpp ..\..\otherCPP\sun.cpp ..\..\otherCPP\map.cpp ..\..\otherCPP\shovel.cpp ..\..\otherCPP\button.cpp ..\..\otherCPP\mower.cpp     
 
 clean: compiler_clean 
-	-$(DEL_FILE) release\main.o release\mainwindow.o release\sunflower.o release\plant.o release\wallnut.o release\peashooter.o release\cherrybomb.o release\repeater.o release\snowpea.o release\potatomine.o release\flagzombie.o release\newspaperzombie.o release\zombie.o release\basiczombie.o release\bucketzombie.o release\conezombie.o release\footballzombie.o release\screenzombie.o release\other.o release\pea.o release\card.o release\shop.o release\sun.o release\map.o release\shovel.o release\button.o release\mower.o release\qrc_audio.o release\qrc_fonts.o release\qrc_images.o release\moc_mainwindow.o
+	-$(DEL_FILE) release\main.o release\mainwindow.o release\sunflower.o release\plant.o release\wallnut.o release\peashooter.o release\cherrybomb.o release\repeater.o release\snowpea.o release\potatomine.o release\flagzombie.o release\newspaperzombie.o release\polevaultingzombie.o release\zombie.o release\basiczombie.o release\bucketzombie.o release\conezombie.o release\footballzombie.o release\screenzombie.o release\other.o release\pea.o release\card.o release\shop.o release\sun.o release\map.o release\shovel.o release\button.o release\mower.o release\qrc_audio.o release\qrc_fonts.o release\qrc_images.o release\moc_mainwindow.o
 	-$(DEL_FILE) release\PVZ_resource_res.o
 
 distclean: clean 
@@ -233,7 +237,9 @@ release/qrc_images.cpp: ../../images.qrc \
 		../../images/Boom.gif \
 		../../images/card_cherrybomb.png \
 		../../images/WallNut.png \
+		../../images/PoleVaultingZombieWalk.gif \
 		../../images/SunFlower.png \
+		../../images/PoleVaultingZombieHead.gif \
 		../../images/ChooserBackground.png \
 		../../images/PotatoMine.png \
 		../../images/ConeheadZombieAttack.gif \
@@ -242,11 +248,13 @@ release/qrc_images.cpp: ../../images.qrc \
 		../../images/card_peashooter.png \
 		../../images/NewsPaperZombieDie.gif \
 		../../images/ConeheadZombie.gif \
+		../../images/PoleVaultingZombieJump2.gif \
 		../../images/ZombieWalk1.gif \
 		../../images/SnowPea.png \
 		../../images/FootballZombieWalk.gif \
 		../../images/Repeater.gif \
 		../../images/SnowPea.gif \
+		../../images/PoleVaultingZombieDie.gif \
 		../../images/PotatoMine1.gif \
 		../../images/Peashooter.png \
 		../../images/WallNut.gif \
@@ -257,6 +265,7 @@ release/qrc_images.cpp: ../../images.qrc \
 		../../images/Wallnut_cracked1.gif \
 		../../images/FlagZombieLostHead.gif \
 		../../images/EnragedZombieWalk.gif \
+		../../images/PoleVaultingZombieAttack.gif \
 		../../images/NewsPaperZombieAttack.gif \
 		../../images/card_repeater.png \
 		../../images/CherryBomb.png \
@@ -265,6 +274,7 @@ release/qrc_images.cpp: ../../images.qrc \
 		../../images/CherryBomb.gif \
 		../../images/FlagZombie.gif \
 		../../images/ZombieWalk2.gif \
+		../../images/PoleVaultingZombieWalk1.gif \
 		../../images/FootballZombieAttack.gif \
 		../../images/StartButton.png \
 		../../images/ScreenDoorZombieAttack.gif \
@@ -288,6 +298,7 @@ release/qrc_images.cpp: ../../images.qrc \
 		../../images/shovelSlot.png \
 		../../images/PotatoMineBomb.gif \
 		../../images/FootballZombieDie.gif \
+		../../images/PoleVaultingZombieJump.gif \
 		../../images/BucketheadZombie.gif \
 		../../images/PVZ.ico
 	E:\Qt3\6.8.3\mingw_64\bin\rcc.exe -name images --no-zstd ..\..\images.qrc -o release\qrc_images.cpp
@@ -1340,6 +1351,7 @@ release/mainwindow.o: ../../mainwindow.cpp ../../mainwindow.h \
 		../../zombieH/conezombie.h \
 		../../zombieH/bucketzombie.h \
 		../../zombieH/flagzombie.h \
+		../../zombieH/newspaperzombie.h \
 		../../zombieH/screenzombie.h \
 		../../zombieH/footballzombie.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o release\mainwindow.o ..\..\mainwindow.cpp
@@ -6865,6 +6877,558 @@ release/newspaperzombie.o: ../../zombieCPP/newspaperzombie.cpp ../../zombieH/new
 		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qwidgetaction.h \
 		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qwizard.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o release\newspaperzombie.o ..\..\zombieCPP\newspaperzombie.cpp
+
+release/polevaultingzombie.o: ../../zombieCPP/polevaultingzombie.cpp ../../zombieH/polevaultingzombie.h \
+		../../zombieH/zombie.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/QGraphicsScene \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qgraphicsscene.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qtwidgetsglobal.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qtguiglobal.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qglobal.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtversionchecks.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtconfiginclude.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qconfig.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtcore-config.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtconfigmacros.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtdeprecationdefinitions.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtcoreexports.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcompilerdetection.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qprocessordetection.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qsystemdetection.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtdeprecationmarkers.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtclasshelpermacros.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtpreprocessorsupport.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qassert.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtnoop.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtypes.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtversion.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtypeinfo.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcontainerfwd.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qsysinfo.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qlogging.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qflags.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcompare_impl.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qatomic.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qbasicatomic.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qatomic_cxx11.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qgenericatomic.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qyieldcpu.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qconstructormacros.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qdarwinhelpers.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qexceptionhandling.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qforeach.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qttypetraits.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qfunctionpointer.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qglobalstatic.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qmalloc.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qminmax.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qnumeric.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qoverload.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qswap.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtenvironmentvariables.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtresource.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qttranslation.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qversiontagging.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qtgui-config.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qtguiexports.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qtwidgets-config.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qtwidgetsexports.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qobject.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qobjectdefs.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qnamespace.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcompare.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcomparehelpers.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/q20type_traits.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtmetamacros.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qobjectdefs_impl.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qfunctionaltools_impl.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qstring.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qchar.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qstringview.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qbytearray.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qrefcount.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qarraydata.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qpair.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qarraydatapointer.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qarraydataops.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcontainertools_impl.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qxptype_traits.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/q20functional.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/q20memory.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qbytearrayalgorithms.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qbytearrayview.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qstringfwd.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qstringliteral.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qstringalgorithms.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qlatin1stringview.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qanystringview.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qutf8stringview.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qstringtokenizer.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qstringbuilder.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qstringconverter.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qstringconverter_base.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qlist.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qhashfunctions.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qiterator.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qbytearraylist.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qstringlist.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qalgorithms.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qstringmatcher.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcoreevent.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qscopedpointer.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qmetatype.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qdatastream.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qiodevicebase.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qfloat16.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qmath.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qiterable.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qmetacontainer.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcontainerinfo.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtaggedpointer.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qscopeguard.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qobject_impl.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qbindingstorage.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qpoint.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/q23utility.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/q20utility.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qrect.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qmargins.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qsize.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qbrush.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qcolor.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qrgb.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qrgba64.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qimage.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qpaintdevice.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qwindowdefs.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qwindowdefs_win.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qpixelformat.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qtransform.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qpolygon.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qregion.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qspan.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/q20iterator.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qline.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qpixmap.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qshareddata.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qfont.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qendian.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qpen.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/QGraphicsItem \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qgraphicsitem.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qvariant.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qdebug.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtextstream.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcontiguouscache.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qsharedpointer.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qsharedpointer_impl.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qmap.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qshareddata_impl.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qset.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qhash.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qvarlengtharray.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qpainterpath.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/QPainter \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qpainter.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qtextoption.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qfontinfo.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qfontmetrics.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/QMovie \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qmovie.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qimagereader.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcoreapplication.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qdeadlinetimer.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qelapsedtimer.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qeventloop.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qnativeinterface.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcoreapplication_platform.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qfuture.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qfutureinterface.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qmutex.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtsan_impl.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qresultstore.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qfuture_impl.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qthreadpool.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qthread.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qrunnable.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qexception.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qpromise.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qimageiohandler.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qiodevice.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qplugin.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qpointer.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qjsonobject.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qjsonvalue.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcborvalue.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcborcommon.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qdatetime.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcalendar.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qlocale.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qregularexpression.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qurl.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/quuid.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/q20algorithm.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qfactoryinterface.h \
+		../../plantH/plant.h \
+		../../otherH/pea.h \
+		../../otherH/other.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/QtWidgets \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/QtWidgetsDepends \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/QtCore \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/QtCoreDepends \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/q20chrono.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/q20map.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/q20vector.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/q23functional.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/q26numeric.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qabstractanimation.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qabstracteventdispatcher.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qabstractitemmodel.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qabstractnativeeventfilter.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qabstractproxymodel.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qanimationgroup.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qapplicationstatic.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/QMutex \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qassociativeiterable.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qatomicscopedvaluerollback.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qbasictimer.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qbitarray.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qbuffer.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qbytearraymatcher.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcache.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcborarray.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcbormap.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcborstream.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcborstreamreader.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcborstreamwriter.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qchronotimer.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qproperty.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qpropertyprivate.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtimer.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcollator.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcommandlineoption.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcommandlineparser.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qconcatenatetablesproxymodel.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qcryptographichash.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qdir.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qdirlisting.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qfiledevice.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qfile.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qfileinfo.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtimezone.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qdiriterator.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qeasingcurve.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qfileselector.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/QObject \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/QStringList \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qfilesystemwatcher.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qfuturesynchronizer.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qfuturewatcher.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qidentityproxymodel.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qitemselectionmodel.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qjsonarray.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qjsondocument.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qlatin1stringmatcher.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qlibrary.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qlibraryinfo.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qversionnumber.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtyperevision.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qlockfile.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qloggingcategory.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qmessageauthenticationcode.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qmetaobject.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qmimedata.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qmimedatabase.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qmimetype.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qobjectcleanuphandler.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qoperatingsystemversion.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qparallelanimationgroup.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qpauseanimation.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qpermissions.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qpluginloader.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qprocess.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qpropertyanimation.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qvariantanimation.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qqueue.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qrandom.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qreadwritelock.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qresource.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qsavefile.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qscopedvaluerollback.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qsemaphore.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qsequentialanimationgroup.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qsequentialiterable.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qsettings.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qsharedmemory.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtipccommon.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qsignalmapper.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qsimd.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qsocketnotifier.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qsortfilterproxymodel.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qstack.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qstandardpaths.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qstaticlatin1stringmatcher.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qstdlibdetection.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qstorageinfo.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qstringlistmodel.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qsystemsemaphore.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtcoreversion.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtemporarydir.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtemporaryfile.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtextboundaryfinder.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qthreadstorage.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtimeline.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtranslator.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtransposeproxymodel.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qtsymbolmacros.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qurlquery.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qvarianthash.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/QHash \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/QVariant \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/QString \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qvariantlist.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/QList \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qvariantmap.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/QMap \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qvector.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qwaitcondition.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/QDeadlineTimer \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qwineventnotifier.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qxmlstream.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qxpfunctional.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/QtGui \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/QtGuiDepends \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qabstractfileiconprovider.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qicon.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qabstracttextdocumentlayout.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qtextlayout.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qevent.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qeventpoint.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qvector2d.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qvectornd.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qpointingdevice.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qinputdevice.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qscreen.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/QRect \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/QSize \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/QSizeF \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/QTransform \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qscreen_platform.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qguiapplication.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qinputmethod.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qguiapplication_platform.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qkeysequence.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qglyphrun.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qrawfont.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qfontdatabase.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qtextcursor.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qtextdocument.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qtextformat.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qpalette.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qaccessible.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qaccessible_base.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qaccessiblebridge.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qaccessibleobject.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qaccessibleplugin.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qaction.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qactiongroup.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qbackingstore.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qwindow.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/QEvent \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/QMargins \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qsurface.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qsurfaceformat.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qcursor.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qbitmap.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qclipboard.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qcolorspace.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qcolortransform.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qdesktopservices.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qdrag.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qfilesystemmodel.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qgenericmatrix.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qgenericplugin.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qgenericpluginfactory.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qiconengine.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qiconengineplugin.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qimagewriter.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qmatrix4x4.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qvector3d.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qvector4d.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qquaternion.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qoffscreensurface.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qoffscreensurface_platform.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qopengl.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qopenglext.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/qt_windows.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qopenglcontext.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/QSurfaceFormat \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qopenglcontext_platform.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qopenglextrafunctions.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qopenglfunctions.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qpagedpaintdevice.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qpagelayout.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qpagesize.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qpageranges.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qpaintdevicewindow.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/QWindow \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/QPaintDevice \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qpaintengine.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qpdfoutputintent.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qpdfwriter.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qpicture.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qpixmapcache.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qrasterwindow.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/QPaintDeviceWindow \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qrgbafloat.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qsessionmanager.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qshortcut.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qstandarditemmodel.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qstatictext.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qstylehints.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qsyntaxhighlighter.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qtextobject.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qtextdocumentfragment.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qtextdocumentwriter.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qtextlist.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qtexttable.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qtguiversion.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qundogroup.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qundostack.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qvalidator.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/qwindowsmimeconverter.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qabstractbutton.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qwidget.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qsizepolicy.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qabstractitemdelegate.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qstyleoption.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qabstractspinbox.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qslider.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qabstractslider.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qstyle.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qtabbar.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qtabwidget.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qrubberband.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qframe.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qabstractitemview.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qabstractscrollarea.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qaccessiblewidget.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qaction.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/QAction \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qactiongroup.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/QActionGroup \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qapplication.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qboxlayout.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qlayout.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qlayoutitem.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qgridlayout.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qbuttongroup.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qcalendarwidget.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qcheckbox.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qcolordialog.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qdialog.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qcolormap.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qcolumnview.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qcombobox.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qcommandlinkbutton.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qpushbutton.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qcommonstyle.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qcompleter.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qdatawidgetmapper.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qdatetimeedit.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qdial.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qdockwidget.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qdrawutil.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qerrormessage.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qfiledialog.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qfileiconprovider.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qfilesystemmodel.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/QFileSystemModel \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qfocusframe.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qfontcombobox.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qfontdialog.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qformlayout.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/QLayout \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qgesture.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qgesturerecognizer.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qgraphicsanchorlayout.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qgraphicslayout.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qgraphicslayoutitem.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qgraphicseffect.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qgraphicsgridlayout.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qgraphicsitemanimation.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qgraphicslinearlayout.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qgraphicsproxywidget.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qgraphicswidget.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qgraphicssceneevent.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qgraphicstransform.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/QVector3D \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/QMatrix4x4 \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qgraphicsview.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qscrollarea.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qgroupbox.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qheaderview.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qinputdialog.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qlineedit.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qitemdelegate.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qitemeditorfactory.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qkeysequenceedit.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qlabel.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qlcdnumber.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qlistview.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qlistwidget.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qmainwindow.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qmdiarea.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qmdisubwindow.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qmenu.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qmenubar.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qmessagebox.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qplaintextedit.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qtextedit.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qprogressbar.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qprogressdialog.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qproxystyle.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/QCommonStyle \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qradiobutton.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qrhiwidget.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qscrollbar.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qscroller.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/QPointF \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/QScrollerProperties \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qscrollerproperties.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/QScopedPointer \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtCore/QMetaType \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qshortcut.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtGui/QShortcut \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qsizegrip.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qspinbox.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qsplashscreen.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qsplitter.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qstackedlayout.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qstackedwidget.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qstatusbar.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qstyleditemdelegate.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qstylefactory.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qstylepainter.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qstyleplugin.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qsystemtrayicon.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qtableview.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qtablewidget.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qtextbrowser.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qtoolbar.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qtoolbox.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qtoolbutton.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qtooltip.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qtreeview.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qtreewidget.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qtreewidgetitemiterator.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qtwidgetsversion.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qundoview.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qwhatsthis.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qwidgetaction.h \
+		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/qwizard.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o release\polevaultingzombie.o ..\..\zombieCPP\polevaultingzombie.cpp
 
 release/zombie.o: ../../zombieCPP/zombie.cpp ../../zombieH/zombie.h \
 		../../../../../../Qt3/6.8.3/mingw_64/include/QtWidgets/QGraphicsScene \

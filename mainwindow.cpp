@@ -11,6 +11,7 @@
 #include "zombieH/newspaperzombie.h"
 #include "zombieH/screenzombie.h"
 #include "zombieH/footballzombie.h"
+#include "zombieH/polevaultingzombie.h"
 #include <QMediaPlayer>
 #include <QAudioOutput>
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
@@ -123,8 +124,10 @@ void MainWindow::addZombie()
         int type = rand() % 100;
         int i = rand() % 5;
         Zombie *zombie;
-        if (type < 30)
+        if (type < 10)
             zombie = new BasicZombie;
+        else if (type < 30)
+            zombie = new PoleVaultingZombie;
         else if (type < 40)
             zombie = new NewsPaperZombie;
         else if (type < 55)

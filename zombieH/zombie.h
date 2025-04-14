@@ -4,7 +4,9 @@
 #include <QGraphicsScene>
 #include <QGraphicsItem>
 #include <QPainter>
+#include <QPainterPath>
 #include <QMovie>
+#include <QTimer>
 
 class Zombie : public QGraphicsItem
 {
@@ -24,9 +26,14 @@ public:
     int type() const override;
     void setMovie(QString path);
     void setHead(QString path);
+    void startHighlight();
 protected:
     QMovie *movie;
     QMovie *head;
+private:
+    bool isHighlighted = false;
+    QTimer highlightTimer;
+    QPainterPath getOutlinePath(const QImage& img) const;
 };
 
 #endif // ZOOMBIE_H

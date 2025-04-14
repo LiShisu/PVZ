@@ -37,6 +37,7 @@ void Pea::advance(int phase)
         Zombie *zombie = qgraphicsitem_cast<Zombie *>(items[rand() % items.size()]);
         //qgraphicsitem_cast：用于安全地将 QGraphicsItem 指针转换为指定的子类类型
         zombie->hp -= atk;
+        zombie->startHighlight();
         if (snow && zombie->speed > 0.55)
             zombie->speed /= 2;
         delete this;
