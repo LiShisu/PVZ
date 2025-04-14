@@ -7,6 +7,11 @@
 *****************************************************************************/
 
 #include "../../../sceneH/scenePlay.h"
+<<<<<<< HEAD
+=======
+#include <QtGui/qtextcursor.h>
+#include <QtGui/qscreen.h>
+>>>>>>> 7bb9e46c9c5ed95b098322a25fe304c1fe715eeb
 #include <QtCore/qmetatype.h>
 
 #include <QtCore/qtmochelpers.h>
@@ -60,7 +65,11 @@ Q_CONSTINIT static const uint qt_meta_data_ZN9ScenePlayE[] = {
 };
 
 Q_CONSTINIT const QMetaObject ScenePlay::staticMetaObject = { {
+<<<<<<< HEAD
     QMetaObject::SuperData::link<Scene::staticMetaObject>(),
+=======
+    QMetaObject::SuperData::link<QGraphicsScene::staticMetaObject>(),
+>>>>>>> 7bb9e46c9c5ed95b098322a25fe304c1fe715eeb
     qt_meta_stringdata_ZN9ScenePlayE.offsetsAndSizes,
     qt_meta_data_ZN9ScenePlayE,
     qt_static_metacall,
@@ -91,12 +100,20 @@ void *ScenePlay::qt_metacast(const char *_clname)
     if (!_clname) return nullptr;
     if (!strcmp(_clname, qt_meta_stringdata_ZN9ScenePlayE.stringdata0))
         return static_cast<void*>(this);
+<<<<<<< HEAD
     return Scene::qt_metacast(_clname);
+=======
+    return QGraphicsScene::qt_metacast(_clname);
+>>>>>>> 7bb9e46c9c5ed95b098322a25fe304c1fe715eeb
 }
 
 int ScenePlay::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 {
+<<<<<<< HEAD
     _id = Scene::qt_metacall(_c, _id, _a);
+=======
+    _id = QGraphicsScene::qt_metacall(_c, _id, _a);
+>>>>>>> 7bb9e46c9c5ed95b098322a25fe304c1fe715eeb
     return _id;
 }
 QT_WARNING_POP

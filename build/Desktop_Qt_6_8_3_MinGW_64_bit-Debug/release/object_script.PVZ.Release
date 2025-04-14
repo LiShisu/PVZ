@@ -16,6 +16,7 @@ release/scenePlay.o
 release/startScene.o
 release/flagzombie.o
 release/newspaperzombie.o
+release/polevaultingzombie.o
 release/zombie.o
 release/basiczombie.o
 release/bucketzombie.o

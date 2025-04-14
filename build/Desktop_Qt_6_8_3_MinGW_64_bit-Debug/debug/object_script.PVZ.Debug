@@ -16,6 +16,7 @@ debug/scenePlay.o
 debug/startScene.o
 debug/flagzombie.o
 debug/newspaperzombie.o
+debug/polevaultingzombie.o
 debug/zombie.o
 debug/basiczombie.o
 debug/bucketzombie.o

@@ -70,5 +70,12 @@
         <file>images/NewsPaperZombieWalk.gif</file>
         <file>images/EnragedZombieAttack.gif</file>
         <file>images/EnragedZombieWalk.gif</file>
+        <file>images/PoleVaultingZombieAttack.gif</file>
+        <file>images/PoleVaultingZombieDie.gif</file>
+        <file>images/PoleVaultingZombieHead.gif</file>
+        <file>images/PoleVaultingZombieJump.gif</file>
+        <file>images/PoleVaultingZombieJump2.gif</file>
+        <file>images/PoleVaultingZombieWalk.gif</file>
+        <file>images/PoleVaultingZombieWalk1.gif</file>
     </qresource>
 </RCC>
