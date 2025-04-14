@@ -23,11 +23,15 @@ Card::Card(QString s, int cost, int cool){
 }
 
 Card::Card(const Card& other){
+    QTransform transform;
+    transform.scale(0.9, 0.9);
+    setTransform(transform);
     text = other.text;
     cost = other.cost;
     cool = other.cool;
     counter = 0;
-    state = 1;
+    state = 2;
+    setFlag(QGraphicsItem::ItemIsSelectable, false);
 }
 
 QRectF Card::boundingRect() const
@@ -48,6 +52,8 @@ void Card::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWid
     painter->setPen(Qt::NoPen);
     //painter->setPen(*new QColor(0,0,0));
     //painter->drawText(-30, 60, QString().asprintf("%3d", cost[map[text]]));
+
+    if (state == 2) return;
 
     if (state == 0){
         if (!isSelected()) return;
@@ -77,25 +83,78 @@ void Card::advance(int phase)
     if (!phase)
         return;
     update();
-    if (state == 0) return;
+    if (state != 1 ) return;
     if (counter < cool)
         ++counter;
 }
 
 void Card::mousePressEvent(QGraphicsSceneMouseEvent *event)
 {
+    /*
     if (state == 0){
+        Shop* shop = qgraphicsitem_cast<Shop*>(scene()->items(QPointF(520, 45)).at(0));
         setSelected(!isSelected());
+        event->accept();
+        if (isSelected()){
+            shop->addCard(*this);
+        }else{
+            shop->removeCard(text);
+        }
+        return;
+    }
+*/
+    if (state == 0) { // 选择模式
+        Shop* shop = qgraphicsitem_cast<Shop*>(scene()->items(QPointF(250,0)).at(0));//(300, 15)
+        if (!shop) return;
+
+        // 判断是否已存在同名卡片
+        bool alreadyExists = false;
+        //if (shop->activeCards.empty()) return;
+        QList<Card*> cards = shop->activeCards;
+        for (int i =0;i<cards.size();++i) {
+            Card* c = cards.at(i);
+            if (c->text == this->text) {
+                alreadyExists = true;
+                break;
+            }
+        }
+
+        if (!alreadyExists) {
+            shop->addCard(*this); // 添加新卡片
+            setSelected(true);
+        } else {
+            shop->removeCard(text); // 移除已有卡片
+            setSelected(false);
+        }
+        event->accept();
         return;
     }
 
+
     Q_UNUSED(event)
+    if (state == 2) return;
+
+    else if (state == 1) { // 战斗状态
+        if (counter < cool) {
+            event->ignore();
+            return;
+        }
+
+        Shop* shop = qgraphicsitem_cast<Shop*>(parentItem());
+        if (shop && shop->sun >= cost) {
+            // 允许拖拽种植
+            setCursor(Qt::ClosedHandCursor);
+            event->accept();
+        } else {
+            event->ignore();
+        }
+    }
+    /*
     if (counter < cool)
         event->accept();
     //event->accept()：用于标记事件已被处理，阻止事件传播到其他对象。
     //事件传播：未被标记为已处理的事件会继续传播到父组件。
     Shop *shop = qgraphicsitem_cast<Shop *>(parentItem());
-    /*
      * (1) parentItem()
      * 作用：
      * 返回当前 QGraphicsItem 的父项（QGraphicsItem* 类型）。
@@ -106,15 +165,15 @@ void Card::mousePressEvent(QGraphicsSceneMouseEvent *event)
      * 如果父项是 Shop 类或其子类的实例，转换成功，返回有效指针。
      * 如果父项不是 Shop 类型，返回 nullptr。
      *
-     */
     if (cost > shop->sun)
         event->ignore();
     setCursor(Qt::ArrowCursor);
+*/
 }
 
 void Card::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
 {
-    if (state == 0) return;
+    if (state != 1) return;
 
     if (QLineF(event->screenPos(), event->buttonDownScreenPos(Qt::LeftButton)).length()
             < QApplication::startDragDistance())
@@ -166,4 +225,15 @@ void Card::mouseReleaseEvent(QGraphicsSceneMouseEvent *event)
 
 void Card::setState(int state){
     this->state = state;
+}
+
+// 在 Card 类中添加悬浮效果
+void Card::hoverEnterEvent(QGraphicsSceneHoverEvent* event) {
+    if (state == 0) setScale(1.1);
+    QGraphicsItem::hoverEnterEvent(event);
+}
+
+void Card::hoverLeaveEvent(QGraphicsSceneHoverEvent* event) {
+    setScale(1.0);
+    QGraphicsItem::hoverLeaveEvent(event);
 }

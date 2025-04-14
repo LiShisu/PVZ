@@ -1,10 +1,15 @@
 #include "../zombieH/bucketzombie.h"
+#include "plantH/plant.h"
 
 BucketZombie::BucketZombie()
 {
     hp = 1370;
     atk = 100 * 33 / 1000;
     speed = 80.0 * 33 / 1000 / 4.7;
+    // 新增速度概率判定（30%概率减速）
+    if (rand() % 10 < 9) {  // 10%概率对应 <1，30%对应 <3
+        speed *= 0.3;       // 速度变为30%
+    }
     setMovie(":/images/BucketheadZombie.gif");
 }
 

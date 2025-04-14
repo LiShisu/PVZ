@@ -22,6 +22,8 @@ public:
     void mouseReleaseEvent(QGraphicsSceneMouseEvent *event) override;
     void setState(int state);
     void addCard(QList<Card*> cards);
+    void hoverEnterEvent(QGraphicsSceneHoverEvent* event) override;
+    void hoverLeaveEvent(QGraphicsSceneHoverEvent* event) override;
 
 private:
     int state;//0选卡牌，1游戏中加入冷却

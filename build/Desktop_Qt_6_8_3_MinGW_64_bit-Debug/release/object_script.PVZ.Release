@@ -11,7 +11,11 @@ release/cherrybomb.o
 release/repeater.o
 release/snowpea.o
 release/potatomine.o
+release/scene.o
 release/scenePlay.o
+release/startScene.o
+release/flagzombie.o
+release/newspaperzombie.o
 release/zombie.o
 release/basiczombie.o
 release/bucketzombie.o
@@ -32,4 +36,6 @@ release/qrc_audio.o
 release/qrc_fonts.o
 release/qrc_images.o
 release/moc_mainwindow.o
+release/moc_scene.o
 release/moc_scenePlay.o
+release/moc_startScene.o

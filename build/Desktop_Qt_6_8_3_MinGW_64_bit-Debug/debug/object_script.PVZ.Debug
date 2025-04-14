@@ -11,7 +11,11 @@ debug/cherrybomb.o
 debug/repeater.o
 debug/snowpea.o
 debug/potatomine.o
+debug/scene.o
 debug/scenePlay.o
+debug/startScene.o
+debug/flagzombie.o
+debug/newspaperzombie.o
 debug/zombie.o
 debug/basiczombie.o
 debug/bucketzombie.o
@@ -32,4 +36,6 @@ debug/qrc_audio.o
 debug/qrc_fonts.o
 debug/qrc_images.o
 debug/moc_mainwindow.o
+debug/moc_scene.o
 debug/moc_scenePlay.o
+debug/moc_startScene.o

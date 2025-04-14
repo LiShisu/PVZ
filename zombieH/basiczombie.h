@@ -15,4 +15,4 @@ public:
         phase == 1：用于实际更新图形项的状态，例如移动到新位置。*/
 };
 
-#endif // BASICZOMBIE_H
+#endif //

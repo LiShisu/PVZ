@@ -20,16 +20,24 @@ class Shop : public Other
 public:
     int sun;
     Shop();
-    Shop(QList<Card*> cards);
+    ~Shop();
+    //Shop(QList<Card*> cards);
     QRectF boundingRect() const override;
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
     void advance(int phase) override;
     void addPlant(QString s, QPointF pos);
+    void addCard(const Card& other);
+    void removeCard(QString name);
+    void setState(int state);
+    void rearrangeCards();
     //void setCards(QList<Card> cards);
+
+    QList<Card*> activeCards;
 private:
     int counter;
     int time;
-    QList<Card*> cards;
+    int index;
+    int state;//0,不产出阳光；1，产出阳光
 };
 
 #endif // SHOP_H

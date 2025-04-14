@@ -60,5 +60,15 @@
         <file>images/DoomShroomSleep.gif</file>
         <file>images/card_doomshroom.png</file>
         <file>images/PanelBackground.png</file>
+        <file>images/FlagZombie1.gif</file>
+        <file>images/FlagZombieAttack.gif</file>
+        <file>images/FlagZombieLostHead.gif</file>
+        <file>images/FlagZombie.gif</file>
+        <file>images/NewspaperLost.gif</file>
+        <file>images/NewsPaperZombieAttack.gif</file>
+        <file>images/NewsPaperZombieDie.gif</file>
+        <file>images/NewsPaperZombieWalk.gif</file>
+        <file>images/EnragedZombieAttack.gif</file>
+        <file>images/EnragedZombieWalk.gif</file>
     </qresource>
 </RCC>

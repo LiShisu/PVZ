@@ -42,7 +42,11 @@ SOURCES += \
     plantCPP/repeater.cpp \
     plantCPP/snowpea.cpp \
     plantCPP/potatomine.cpp \
+    sceneCPP/scene.cpp \
     sceneCPP/scenePlay.cpp \
+    sceneCPP/startScene.cpp \
+    zombieCPP/flagzombie.cpp \
+    zombieCPP/newspaperzombie.cpp \
     zombieCPP/zombie.cpp \
     zombieCPP/basiczombie.cpp \
     zombieCPP/bucketzombie.cpp \
@@ -75,7 +79,11 @@ HEADERS += \
     plantH/repeater.h \
     plantH/snowpea.h \
     plantH/potatomine.h \
+    sceneH/scene.h \
     sceneH/scenePlay.h \
+    sceneH/startScene.h \
+    zombieH/flagzombie.h \
+    zombieH/newspaperzombie.h \
     zombieH/zombie.h \
     zombieH/bucketzombie.h \
     zombieH/conezombie.h \

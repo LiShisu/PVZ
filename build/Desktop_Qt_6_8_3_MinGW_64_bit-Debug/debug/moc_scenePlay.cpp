@@ -7,8 +7,6 @@
 *****************************************************************************/
 
 #include "../../../sceneH/scenePlay.h"
-#include <QtGui/qtextcursor.h>
-#include <QtGui/qscreen.h>
 #include <QtCore/qmetatype.h>
 
 #include <QtCore/qtmochelpers.h>
@@ -62,7 +60,7 @@ Q_CONSTINIT static const uint qt_meta_data_ZN9ScenePlayE[] = {
 };
 
 Q_CONSTINIT const QMetaObject ScenePlay::staticMetaObject = { {
-    QMetaObject::SuperData::link<QGraphicsScene::staticMetaObject>(),
+    QMetaObject::SuperData::link<Scene::staticMetaObject>(),
     qt_meta_stringdata_ZN9ScenePlayE.offsetsAndSizes,
     qt_meta_data_ZN9ScenePlayE,
     qt_static_metacall,
@@ -93,12 +91,12 @@ void *ScenePlay::qt_metacast(const char *_clname)
     if (!_clname) return nullptr;
     if (!strcmp(_clname, qt_meta_stringdata_ZN9ScenePlayE.stringdata0))
         return static_cast<void*>(this);
-    return QGraphicsScene::qt_metacast(_clname);
+    return Scene::qt_metacast(_clname);
 }
 
 int ScenePlay::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 {
-    _id = QGraphicsScene::qt_metacall(_c, _id, _a);
+    _id = Scene::qt_metacall(_c, _id, _a);
     return _id;
 }
 QT_WARNING_POP
