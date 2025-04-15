@@ -110,6 +110,7 @@ void Card::mousePressEvent(QGraphicsSceneMouseEvent *event)
         }
 
         if (!alreadyExists) {
+            if (shop->activeCards.size() >= 8) return;//卡槽已满
             shop->addCard(*this); // 添加新卡片
             setSelected(true);
         } else {

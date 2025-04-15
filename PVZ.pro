@@ -36,6 +36,7 @@ SOURCES += \
     plantCPP/doomShroom.cpp \
     plantCPP/sunflower.cpp \
     plantCPP/plant.cpp \
+    plantCPP/chomper.cpp \
     plantCPP/wallnut.cpp \
     plantCPP/peashooter.cpp \
     plantCPP/cherrybomb.cpp \
@@ -74,6 +75,7 @@ HEADERS += \
     plantH/doomShroom.h \
     plantH/sunflower.h \
     plantH/plant.h \
+    plantH/chomper.h \
     plantH/wallnut.h \
     plantH/peashooter.h \
     plantH/cherrybomb.h \

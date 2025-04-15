@@ -1,6 +1,7 @@
 #include "../otherH/shop.h"
 #include "otherH/map.h"
 #include "otherH/plantChoose.h"
+#include "plantH/chomper.h"
 
 Shop::Shop()
 {
@@ -94,6 +95,8 @@ void Shop::addPlant(QString s, QPointF pos)
         plant = new Repeater; break;
     case 7:
         plant = new DoomShroom; break;
+    case 8:
+        plant = new Chomper; break;
     }
     if (plant == nullptr) return;
     plant->setPos(pos);

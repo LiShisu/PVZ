@@ -5,6 +5,7 @@ debug/startButton.o
 debug/doomShroom.o
 debug/sunflower.o
 debug/plant.o
+debug/chomper.o
 debug/wallnut.o
 debug/peashooter.o
 debug/cherrybomb.o

@@ -5,6 +5,7 @@ release/startButton.o
 release/doomShroom.o
 release/sunflower.o
 release/plant.o
+release/chomper.o
 release/wallnut.o
 release/peashooter.o
 release/cherrybomb.o

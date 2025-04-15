@@ -79,5 +79,10 @@
         <file>images/ZombiesWon.png</file>
         <file>images/ZombieWalk1.gif</file>
         <file>images/ZombieWalk2.gif</file>
+        <file>images/Chomper.gif</file>
+        <file>images/Chomper.png</file>
+        <file>images/ChomperAttack.gif</file>
+        <file>images/ChomperDigest.gif</file>
+        <file>images/card_chomper.png</file>
     </qresource>
 </RCC>

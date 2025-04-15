@@ -8,7 +8,8 @@ const QMap<QString, int> PlantChoose::map = {{"SunFlower", 0},
                                             {"SnowPea", 4},
                                             {"PotatoMine", 5},
                                             {"Repeater", 6},
-                                             {"DoomShroom", 7}};
+                                             {"DoomShroom", 7},
+                                             {"Chomper",8}};
 const QVector<QString> PlantChoose::name = {"SunFlower",
                                             "Peashooter",
                                             "CherryBomb",
@@ -16,21 +17,23 @@ const QVector<QString> PlantChoose::name = {"SunFlower",
                                             "SnowPea",
                                             "PotatoMine",
                                             "Repeater",
-                                            "DoomShroom"};
-const QVector<int> PlantChoose::cost = {50, 100, 150, 50, 175, 25, 200, 125};
-const QVector<int> PlantChoose::cool = {227, 227, 606, 606, 227, 606, 227, 1000};
+                                            "DoomShroom",
+                                            "Chomper"};
+const QVector<int> PlantChoose::cost = {50, 100, 150, 50, 175, 25, 200, 125, 150};
+const QVector<int> PlantChoose::cool = {227, 227, 606, 606, 227, 606, 227, 1000, 227};
 
 PlantChoose::PlantChoose(){
     setZValue(102);
     speed = 100;
     Card *card = nullptr;
     int j = -1;
-    for (int i = 0; i < name.size(); ++i)
+    int r = 0;
+    for (int i = 0; i < name.size(); ++i,++r)
     {
-        if (i % 8 == 0) j++;
+        if (i % 8 == 0) { j++; r=0;}
         card = new Card(name[i],cost[i],cool[i]);
         card->setParentItem(this);
-        card->setPos(47 + 52.8 * i, 74 + 65 * j);
+        card->setPos(47 + 52.8 * r, 74 + 75 * j);
         // 水平缩放 80%，垂直缩放 60%
         QTransform transform;
         transform.scale(0.8, 0.9);
