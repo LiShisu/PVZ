@@ -1,6 +1,7 @@
 #include "../zombieH/polevaultingzombie.h"
 #include "../plantH/plant.h"
 #include <QGraphicsScene>
+#include <QTimer>
 
 PoleVaultingZombie::PoleVaultingZombie()
 {
@@ -52,9 +53,11 @@ void PoleVaultingZombie::advance(int phase)
 
 
             // 延迟恢复行走状态
-            QTimer::singleShot(500, [this]{
-                setMovie(":/images/PoleVaultingZombieWalk1.gif"); // 变为普通行走
-                state = 0;
+            QTimer::singleShot(500,[this] {  // 显式捕获 this
+                if (this) {  // 检查对象是否存活
+                    setMovie(":/images/PoleVaultingZombieWalk1.gif");
+                    state = 0;
+                }
             });
             return;
         } else {

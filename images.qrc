@@ -1,75 +1,51 @@
 <RCC>
     <qresource prefix="/">
-        <file>images/Peashooter.gif</file>
-        <file>images/Sun.gif</file>
-        <file>images/SunFlower.gif</file>
-        <file>images/WallNut.gif</file>
-        <file>images/ZombieWalk1.gif</file>
-        <file>images/ZombieWalk2.gif</file>
-        <file>images/ZombieAttack.gif</file>
-        <file>images/ZombieDie.gif</file>
-        <file>images/ZombieHead.gif</file>
         <file>images/Boom.gif</file>
-        <file>images/CherryBomb.gif</file>
-        <file>images/Repeater.gif</file>
-        <file>images/Shovel.png</file>
-        <file>images/SnowPea.gif</file>
-        <file>images/PotatoMine.gif</file>
-        <file>images/PotatoMine1.gif</file>
-        <file>images/FootballZombieWalk.gif</file>
-        <file>images/FootballZombieAttack.gif</file>
-        <file>images/FootballZombieDie.gif</file>
-        <file>images/ScreenZombieWalk.gif</file>
-        <file>images/ZombiesWon.png</file>
-        <file>images/map0.jpg</file>
-        <file>images/BucketheadZombieAttack.gif</file>
-        <file>images/BucketheadZombie.gif</file>
         <file>images/BoomDie.gif</file>
-        <file>images/StartButton.png</file>
+        <file>images/BucketheadZombie.gif</file>
+        <file>images/BucketheadZombie_0.gif</file>
+        <file>images/BucketheadZombieAttack.gif</file>
         <file>images/Button.png</file>
+        <file>images/car.png</file>
         <file>images/card_cherrybomb.png</file>
+        <file>images/card_doomshroom.png</file>
         <file>images/card_peashooter.png</file>
         <file>images/card_potatomine.png</file>
+        <file>images/card_repeater.png</file>
         <file>images/card_snowpea.png</file>
         <file>images/card_sunflower.png</file>
         <file>images/card_wallnut.png</file>
-        <file>images/card_repeater.png</file>
-        <file>images/BucketheadZombie_0.gif</file>
-        <file>images/ConeheadZombieAttack.gif</file>
+        <file>images/CherryBomb.gif</file>
+        <file>images/CherryBomb.png</file>
+        <file>images/ChooserBackground.png</file>
         <file>images/ConeheadZombie.gif</file>
         <file>images/ConeheadZombie_0.gif</file>
-        <file>images/car.png</file>
-        <file>images/PeaNormal_0.png</file>
-        <file>images/PeaIce_0.png</file>
-        <file>images/ScreenDoorZombieAttack.gif</file>
-        <file>images/ChooserBackground.png</file>
-        <file>images/shovelSlot.png</file>
-        <file>images/Wallnut_cracked1.gif</file>
-        <file>images/Wallnut_cracked2.gif</file>
-        <file>images/Peashooter.png</file>
-        <file>images/PotatoMine.png</file>
-        <file>images/Repeater.png</file>
-        <file>images/SnowPea.png</file>
-        <file>images/SunFlower.png</file>
-        <file>images/WallNut.png</file>
-        <file>images/CherryBomb.png</file>
-        <file>images/PotatoMineBomb.gif</file>
+        <file>images/ConeheadZombieAttack.gif</file>
         <file>images/crater11.png</file>
         <file>images/DoomShroom.gif</file>
+        <file>images/DoomShroom.png</file>
         <file>images/DoomShroomBeginBoom.gif</file>
         <file>images/DoomShroomSleep.gif</file>
-        <file>images/card_doomshroom.png</file>
-        <file>images/PanelBackground.png</file>
+        <file>images/EnragedZombieAttack.gif</file>
+        <file>images/EnragedZombieWalk.gif</file>
+        <file>images/FlagZombie.gif</file>
         <file>images/FlagZombie1.gif</file>
+        <file>images/FlagZombie2.gif</file>
         <file>images/FlagZombieAttack.gif</file>
         <file>images/FlagZombieLostHead.gif</file>
-        <file>images/FlagZombie.gif</file>
+        <file>images/FootballZombieAttack.gif</file>
+        <file>images/FootballZombieDie.gif</file>
+        <file>images/FootballZombieWalk.gif</file>
+        <file>images/map0.jpg</file>
         <file>images/NewspaperLost.gif</file>
         <file>images/NewsPaperZombieAttack.gif</file>
         <file>images/NewsPaperZombieDie.gif</file>
         <file>images/NewsPaperZombieWalk.gif</file>
-        <file>images/EnragedZombieAttack.gif</file>
-        <file>images/EnragedZombieWalk.gif</file>
+        <file>images/PanelBackground.png</file>
+        <file>images/PeaIce_0.png</file>
+        <file>images/PeaNormal_0.png</file>
+        <file>images/Peashooter.gif</file>
+        <file>images/Peashooter.png</file>
         <file>images/PoleVaultingZombieAttack.gif</file>
         <file>images/PoleVaultingZombieDie.gif</file>
         <file>images/PoleVaultingZombieHead.gif</file>
@@ -77,5 +53,31 @@
         <file>images/PoleVaultingZombieJump2.gif</file>
         <file>images/PoleVaultingZombieWalk.gif</file>
         <file>images/PoleVaultingZombieWalk1.gif</file>
+        <file>images/PotatoMine.gif</file>
+        <file>images/PotatoMine.png</file>
+        <file>images/PotatoMine1.gif</file>
+        <file>images/PotatoMineBomb.gif</file>
+        <file>images/Repeater.gif</file>
+        <file>images/Repeater.png</file>
+        <file>images/ScreenDoorZombieAttack.gif</file>
+        <file>images/ScreenZombieWalk.gif</file>
+        <file>images/Shovel.png</file>
+        <file>images/shovelSlot.png</file>
+        <file>images/SnowPea.gif</file>
+        <file>images/SnowPea.png</file>
+        <file>images/StartButton.png</file>
+        <file>images/Sun.gif</file>
+        <file>images/SunFlower.gif</file>
+        <file>images/SunFlower.png</file>
+        <file>images/WallNut.gif</file>
+        <file>images/WallNut.png</file>
+        <file>images/Wallnut_cracked1.gif</file>
+        <file>images/Wallnut_cracked2.gif</file>
+        <file>images/ZombieAttack.gif</file>
+        <file>images/ZombieDie.gif</file>
+        <file>images/ZombieHead.gif</file>
+        <file>images/ZombiesWon.png</file>
+        <file>images/ZombieWalk1.gif</file>
+        <file>images/ZombieWalk2.gif</file>
     </qresource>
 </RCC>

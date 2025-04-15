@@ -17,7 +17,7 @@ public:
     qreal speed;//qreal类似double
     enum { Type = UserType + 2};
     //为自定义的图形项分配唯一的类型标识符，以便在场景中识别不同类型的图形项
-    //植物为1，僵尸为2
+    //植物为1，僵尸为2,其它为3
     Zombie();
     virtual ~Zombie() override;
     QRectF boundingRect() const override;
@@ -33,7 +33,7 @@ protected:
 private:
     bool isHighlighted = false;
     QTimer highlightTimer;
-    QPainterPath getOutlinePath(const QImage& img) const;
+    //QPainterPath getOutlinePath(const QImage& img) const;
 };
 
 #endif // ZOOMBIE_H

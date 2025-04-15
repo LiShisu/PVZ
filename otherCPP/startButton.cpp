@@ -1,6 +1,7 @@
 #include "otherH/startButton.h"
 #include "otherH/shop.h"
 #include "otherH/plantChoose.h"
+#include "sceneH/scenePlay.h"
 
 StartButton::StartButton(){
     setZValue(103);
@@ -11,11 +12,7 @@ StartButton::StartButton(){
 void StartButton::mousePressEvent(QGraphicsSceneMouseEvent *event){
     event->accept();
     //timer->start();
-<<<<<<< HEAD
     Shop* shop = qgraphicsitem_cast<Shop*>(scene()->items(QPointF(300,15)).at(0));
-=======
-    Shop* shop = qgraphicsitem_cast<Shop*>(scene()->items(QPointF(520, 45)).at(0));//(300, 15)
->>>>>>> 7bb9e46c9c5ed95b098322a25fe304c1fe715eeb
     if (shop == nullptr) {
         qDebug() << "Shop对象转换失败或未找到";
         return;
@@ -34,6 +31,8 @@ void StartButton::mousePressEvent(QGraphicsSceneMouseEvent *event){
         qDebug() << "PlantChoose对象转换失败或未找到";
         return;
     }
+    ScenePlay* scenePlay = qobject_cast<ScenePlay*>(scene());
+    scenePlay->setState(1);
     delete plantChoose;
     //plantChoose->setState(1);
     delete this;

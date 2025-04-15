@@ -17,11 +17,13 @@ NewsPaperZombie::NewsPaperZombie() :
 
 void NewsPaperZombie::loseNewspaper()
 {
+    state = 2;
     hasNewspaper = false;
     speed *= enragedSpeed;    // 速度翻倍
     atk *= 1.5;               // 攻击力提升50%
     setMovie(":/images/NewspaperLost.gif");
-    setMovie(":/images/EnragedZombieWalk.gif"); // 切换狂暴动画
+    //setMovie(":/images/EnragedZombieWalk.gif");  // 切换狂暴动画
+
 }
 
 void NewsPaperZombie::advance(int phase)
@@ -30,17 +32,19 @@ void NewsPaperZombie::advance(int phase)
     update();
 
     // 血量检测（触发狂暴）
-    if (hasNewspaper && hp <= newspaperArmor) {
+    if (hasNewspaper && hp <= newspaperArmor && state < 2) {
         loseNewspaper();
+        return;
     }
 
     // 死亡处理（使用独立动画）
     if (hp <= 0) {
-        if (state < 2) {
-            state = 2;
+        if (state < 3) {
+            state = 3;
             setMovie(":/images/NewsPaperZombieDie.gif");
             setHead(":/images/ZombieHead.gif");
         } else if (movie->currentFrameNumber() == movie->frameCount()-1) {
+            scene()->removeItem(this);
             delete this;
         }
         return;
@@ -53,6 +57,7 @@ void NewsPaperZombie::advance(int phase)
         plant->hp -= atk;
 
         if (state != 1) {
+            if (movie->currentFrameNumber() != movie->frameCount()-1) return;
             state = 1;
             setMovie(hasNewspaper ? ":/images/NewsPaperZombieAttack.gif"
                                   : ":/images/EnragedZombieAttack.gif");
@@ -62,6 +67,7 @@ void NewsPaperZombie::advance(int phase)
 
     // 状态恢复
     if (state) {
+        if (movie->currentFrameNumber() != movie->frameCount()-1) return;
         state = 0;
         setMovie(hasNewspaper ? ":/images/NewsPaperZombieWalk.gif"
                               : ":/images/EnragedZombieWalk.gif");

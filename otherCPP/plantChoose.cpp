@@ -1,6 +1,5 @@
 #include "../otherH/plantChoose.h"
 #include "otherH/card.h"
-#include "otherH/shop.h"
 
 const QMap<QString, int> PlantChoose::map = {{"SunFlower", 0},
                                             {"Peashooter", 1},
@@ -53,22 +52,4 @@ void PlantChoose::advance(int phase){
     if (!phase)
         return;
     update();
-    /*
-    Shop* shop = qgraphicsitem_cast<Shop*>(scene()->items(QPointF(520, 45)).at(0));//(300, 15)
-    if (shop == nullptr) {
-        qDebug() << "Shop对象转换失败或未找到";
-        return;
-    }
-    QList<Card*> cards;
-    QList<QGraphicsItem*> graphicsItems = childItems();
-    for (QGraphicsItem* item : std::as_const(graphicsItems)) {
-        if (Card* card = qgraphicsitem_cast<Card*>(item)) {
-            cards.append(card);
-        } else {
-            qWarning() << "Skipping non-Card item at address" << item;
-        }
-    }
-    shop->addCard(cards);
-    */
-
 }

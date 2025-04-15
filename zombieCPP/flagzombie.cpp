@@ -23,7 +23,7 @@ void FlagZombie::advance(int phase)
         if (state < 2)
         {
             state = 2;//die
-            setMovie(":/images/FlagZombieLostHead.gif");
+            setMovie(":/images/ZombieDie.gif");
             setHead(":/images/ZombieHead.gif");
         }
         else if (movie->currentFrameNumber() == movie->frameCount() - 1)

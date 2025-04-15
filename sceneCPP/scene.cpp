@@ -54,7 +54,7 @@ void Scene::setMap(QString url){
     //if (map != nullptr)
     delete map;
     map = new QPixmap(url);
-    setBackgroundBrush(QBrush(*map));
+    setBackgroundBrush(*map);
 }
 
 void Scene::setSound(QString url){

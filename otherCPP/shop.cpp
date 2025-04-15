@@ -147,19 +147,7 @@ void Shop::addCard(const Card& other) {
     // 动态计算位置
     rearrangeCards();
 }
-/*
-void Shop::removeCard(QString name) {
-    for (int i = 0; i < activeCards.size(); ++i) {
-        Card* card = activeCards[i];
-        if (card->text == name) {
-            activeCards.removeAt(i);
-            delete card;
-            rearrangeCards(); // 重新排列剩余卡片
-            break; // 只删除第一个匹配项（根据需求调整）
-        }
-    }
-}
-*/
+
 void Shop::removeCard(QString name) {
     for (int i = 0; i < activeCards.size(); ++i) {
         if (activeCards[i]->text == name) {
@@ -172,9 +160,9 @@ void Shop::removeCard(QString name) {
 }
 
 void Shop::rearrangeCards() {
-    qDebug() << this->pos();
-    qDebug()<<this->scenePos();
-    qDebug()<<this->mapToScene(this->boundingRect().topLeft());
+    //qDebug() << this->pos();
+    //qDebug()<<this->scenePos();
+    //qDebug()<<this->mapToScene(this->boundingRect().topLeft());
     const int startX = -163;
     const int spacing = 56;
 

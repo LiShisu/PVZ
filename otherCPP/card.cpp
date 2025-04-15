@@ -1,16 +1,6 @@
 #include "../otherH/card.h"
 #include "../otherH/shop.h"
 
-/*
-Card::Card(QString s)
-{
-    text = s;
-    counter = 0;
-    state = 0;
-    //setSelected(false);
-    setFlag(QGraphicsItem::ItemIsSelectable, true);
-}
-*/
 
 Card::Card(QString s, int cost, int cool){
     text = s;
@@ -104,7 +94,7 @@ void Card::mousePressEvent(QGraphicsSceneMouseEvent *event)
     }
 */
     if (state == 0) { // 选择模式
-        Shop* shop = qgraphicsitem_cast<Shop*>(scene()->items(QPointF(250,0)).at(0));//(300, 15)
+        Shop* shop = qgraphicsitem_cast<Shop*>(scene()->items(QPointF(300,15)).at(0));//(300, 15)(250,0)
         if (!shop) return;
 
         // 判断是否已存在同名卡片

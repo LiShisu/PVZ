@@ -21,9 +21,9 @@ void Button::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QW
     QFont font("Calibri", 18, QFont::Bold, true);
     painter->setFont(font);
     if (timer->isActive())
-        painter->drawText(boundingRect(), Qt::AlignCenter, "PAUSE");
+        painter->drawText(boundingRect(), Qt::AlignCenter, "暂停");
     else
-        painter->drawText(boundingRect(), Qt::AlignCenter, "CONTINUE");
+        painter->drawText(boundingRect(), Qt::AlignCenter, "继续");
 }
 
 void Button::mousePressEvent(QGraphicsSceneMouseEvent *event)
