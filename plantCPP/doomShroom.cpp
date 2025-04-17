@@ -5,51 +5,56 @@
  */
 
 DoomShroom::DoomShroom(){
-    atk = 25;
+    atk = 18000;
     hp = 300;
-    time = int(1.4 * 1000 / 33);
     setMovie(":/images/DoomShroom.gif");
 }
 QRectF DoomShroom::boundingRect() const
 {
-    return state == 2 ? QRectF(-70, -70, 140, 140) : Plant::boundingRect();
+    return state == 2 ? QRectF(-150, -150, 300, 300) : Plant::boundingRect();
 }
 
 void DoomShroom::advance(int phase){
     if (!phase)
         return;
     update();
-    if (hp <= 0)
+    if (hp <= 0){
         delete this;
-    else if (state == 0 && daytime == 0)//状态正常并且白天,睡觉
-    {
-        state = 1;
-        setMovie(":/images/DoomShroomSleep.gif");
+        return;
     }
-    else if (state == 0 && ++counter >= time)
+    if (state == 0 && movie->currentFrameNumber() == movie->frameCount() - 1)
     {
-        counter = 0;
         QList<QGraphicsItem *> items = collidingItems();
-        if (!items.isEmpty())
+        state = 2;
+        setMovie(":/images/Boom.gif");
+        foreach (QGraphicsItem *item, items)
         {
-            state = 2;
-            setMovie(":/images/DoomShroomBeginBoom.gif");
-            foreach (QGraphicsItem *item, items)
+            Zombie *zombie = qgraphicsitem_cast<Zombie *>(item);
+            zombie->hp -= atk;
+            if (zombie->hp <= 0)
             {
-                Zombie *zombie = qgraphicsitem_cast<Zombie *>(item);
-                zombie->hp -= atk;
-                if (zombie->hp <= 0)
-                    delete zombie;
+                zombie->state = 3;
+                zombie->setMovie(":/images/BoomDie.gif");
             }
         }
     }
     else if (state == 2 && movie->currentFrameNumber() == movie->frameCount() - 1){
-        setMovie(":/images/Boom.gif");
         delete this;
     }
 }
 bool DoomShroom::collidesWithItem(const QGraphicsItem *other, Qt::ItemSelectionMode mode) const
 {
     Q_UNUSED(mode)
-    return other->type() == Zombie::Type && qFuzzyCompare(other->y(), y()) && qAbs(other->x() - x()) < 50;
+    return other->type() == Zombie::Type && QLineF(pos(), other->pos()).length() < 240;
+}
+
+void DoomShroom::setDaytime(int d){
+    daytime=d;
+    if (d == 0){
+        setMovie(":/images/DoomShroomSleep.gif");
+        state = 1;
+    }else{
+        setMovie(":/images/DoomShroomBeginBoom.gif");
+        state = 0;
+    }
 }

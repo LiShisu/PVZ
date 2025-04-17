@@ -12,6 +12,7 @@ public:
     void dragEnterEvent(QGraphicsSceneDragDropEvent *event) override;
     void dragLeaveEvent(QGraphicsSceneDragDropEvent *event) override;
     void dropEvent(QGraphicsSceneDragDropEvent *event) override;
+    void setDaytime(int daytime) override;
 private:
     int state;//0正常，1被压榨
 };

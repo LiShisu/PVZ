@@ -6,9 +6,9 @@
 SunFlower::SunFlower()
 {
     hp = 300;
-    time = int(10.0 * 1000 / 33);//技能冷却时间
-    setMovie(":/images/SunFlower.gif");
     state = 0;
+    time = int(10.0 * 1000 / 33);
+    setMovie(":/images/SunFlower.gif");
     setAcceptDrops(true);//打开拖放事件
 }
 
@@ -66,7 +66,7 @@ void SunFlower::dragEnterEvent(QGraphicsSceneDragDropEvent *event)
     if (event->mimeData()->text() == "Shovel")
     {
         state = 1;
-        time = int(1.0 * 1000 / 33);
+        time = time/5;
         update();// 触发界面重绘（用于视觉反馈）
         event->accept();//允许事件继续传递
     }
@@ -82,7 +82,7 @@ void SunFlower::dragEnterEvent(QGraphicsSceneDragDropEvent *event)
 void SunFlower::dragLeaveEvent(QGraphicsSceneDragDropEvent *event)
 {
     state = 0;
-    time = int(10.0 * 1000 / 33);
+    time = time*5;
     update();
     //qDebug() << "leave";
     event->ignore();
@@ -108,4 +108,15 @@ void SunFlower::dropEvent(QGraphicsSceneDragDropEvent *event){
         event->accept();
     }else event->ignore();
     update();
+}
+
+void SunFlower::setDaytime(int d){
+    daytime=d;
+    if (d==0){
+        time = int(10.0 * 1000 / 33);//技能冷却时间
+    }
+    else{
+        time = int(20.0 * 1000 / 33);
+        //qDebug() << "black";
+    }
 }

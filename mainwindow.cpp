@@ -1,5 +1,6 @@
 #include "mainwindow.h"
 #include "sceneH/scenePlay.h"
+#include "sceneH/startScene.h"
 #include <QMediaPlayer>
 #include <QAudioOutput>
 #include <QTime>
@@ -11,7 +12,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     //uint 是无符号整数类型（unsigned int）。
     //将 secsTo 返回的秒数差转换为 uint 类型，以确保种子是一个无符号整数值。
 
-    scene = new ScenePlay(this);
+    scene = new StartScene(this);
 
     view = new QGraphicsView(scene, this);
     view->resize(902, 602);
@@ -36,12 +37,13 @@ MainWindow::~MainWindow()
     scene = nullptr;
 }
 
-void MainWindow::changeScene(){
+void MainWindow::changeScene(QString map){
     qDebug() << "Scene changed";
     QGraphicsScene *oldScene = nullptr;
     if (view->scene())
         oldScene = view->scene();
-    view->setScene(new ScenePlay);
+    scene = new ScenePlay(map);
+    view->setScene(scene);
     if (oldScene)
         oldScene->deleteLater();
 }

@@ -8,11 +8,13 @@
 class ScenePlay : public Scene{
     Q_OBJECT  // 必须包含 Q_OBJECT 宏（若需要信号槽）
 public:
-    ScenePlay(QObject *parent = nullptr);
+    ScenePlay(QString map, QObject *parent = nullptr);
     //~ScenePlay() override;
     void addZombie();
     void checkLose();
     void setState(int state);
+    //bool getDaytime();//true白天；false黑夜
+    bool daytime;//true白天；false黑夜
 
 private:
     int state;//0选择植物;1开始游戏

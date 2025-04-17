@@ -20,15 +20,9 @@ public:
      */
     ~MainWindow() override;
 public slots:
-    void changeScene();
-    //void addZombie();
-    //void check();
+    void changeScene(QString map);
 private:
-    //QMediaPlayer *sound;
-    //QAudioOutput *audioOutput;
-    //QTimer *timer;
     QGraphicsScene *scene;
-    //QGraphicsScene *scene1;
     QGraphicsView *view;
 };
 

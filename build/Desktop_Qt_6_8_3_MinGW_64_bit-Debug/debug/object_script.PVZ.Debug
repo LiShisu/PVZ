@@ -1,5 +1,7 @@
 debug/main.o
 debug/mainwindow.o
+debug/AdventureButton.o
+debug/AdventureButton2.o
 debug/basicButton.o
 debug/startButton.o
 debug/doomShroom.o

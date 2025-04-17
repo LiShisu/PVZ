@@ -1,5 +1,7 @@
 release/main.o
 release/mainwindow.o
+release/AdventureButton.o
+release/AdventureButton2.o
 release/basicButton.o
 release/startButton.o
 release/doomShroom.o

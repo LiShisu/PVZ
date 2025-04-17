@@ -13,6 +13,8 @@ public:
 
 protected:
     QPixmap *image;
+    int width;
+    int height;
 };
 
 #endif // BASICBUTTON_H

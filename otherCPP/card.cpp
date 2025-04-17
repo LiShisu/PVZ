@@ -10,6 +10,7 @@ Card::Card(QString s, int cost, int cool){
     state = 0;
     //setSelected(false);
     setFlag(QGraphicsItem::ItemIsSelectable, true);
+    setAcceptHoverEvents(true);
 }
 
 Card::Card(const Card& other){
@@ -63,7 +64,7 @@ void Card::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWid
     if (cost > shop->sun){
         QBrush brush(QColor(0, 0, 0, 100));
         painter->setBrush(brush);
-        painter->drawRect(QRectF(-32, -45, 67, 92));
+        painter->drawRect(QRectF(-32, -45, 67, 94));
     }//小于阳光数量
 
 }
@@ -220,11 +221,13 @@ void Card::setState(int state){
 
 // 在 Card 类中添加悬浮效果
 void Card::hoverEnterEvent(QGraphicsSceneHoverEvent* event) {
-    if (state == 0) setScale(1.1);
+    if (state == 0) setScale(1.2);
     QGraphicsItem::hoverEnterEvent(event);
+    update();
 }
 
 void Card::hoverLeaveEvent(QGraphicsSceneHoverEvent* event) {
     setScale(1.0);
     QGraphicsItem::hoverLeaveEvent(event);
+    update();
 }

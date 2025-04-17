@@ -84,5 +84,9 @@
         <file>images/ChomperAttack.gif</file>
         <file>images/ChomperDigest.gif</file>
         <file>images/card_chomper.png</file>
+        <file>images/Adventure_0.png</file>
+        <file>images/MainMenu.png</file>
+        <file>images/Adventure_1.png</file>
+        <file>images/map1.jpg</file>
     </qresource>
 </RCC>

@@ -21,7 +21,7 @@ public:
     bool collidesWithItem(const QGraphicsItem *other, Qt::ItemSelectionMode mode) const override;
     int type() const override;
     void setMovie(QString path);
-    void setDaytime(int daytime);
+    virtual void setDaytime(int daytime);
 protected:
     QMovie *movie;
     int atk;//攻击

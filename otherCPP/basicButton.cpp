@@ -2,6 +2,8 @@
 
 BasicButton::BasicButton(){
     image = nullptr;
+    width = 154;
+    height = 37;
 }
 
 BasicButton::~BasicButton(){
@@ -10,14 +12,14 @@ BasicButton::~BasicButton(){
 }
 
 QRectF BasicButton::boundingRect() const{
-    return QRectF(0,0,154,37);
+    return QRectF(0,0,width,height);
 }
 
 void BasicButton::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget){
     Q_UNUSED(option);
     Q_UNUSED(widget);
 
-    painter->drawPixmap(QRect(0,0,154,37),*image);
+    painter->drawPixmap(QRect(0,0,width,height),*image);
 }
 
 void BasicButton::setImage(QString url){

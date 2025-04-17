@@ -31,6 +31,8 @@ CONFIG += c++11
 SOURCES += \
     main.cpp \
     mainwindow.cpp \
+    otherCPP/AdventureButton.cpp \
+    otherCPP/AdventureButton2.cpp \
     otherCPP/basicButton.cpp \
     otherCPP/startButton.cpp \
     plantCPP/doomShroom.cpp \
@@ -69,6 +71,8 @@ SOURCES += \
 
 HEADERS += \
     mainwindow.h \
+    otherH/AdventureButton.h \
+    otherH/AdventureButton2.h \
     otherH/basicButton.h \
     otherH/plantChoose.h \
     otherH/startButton.h \

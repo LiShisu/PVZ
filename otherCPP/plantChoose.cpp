@@ -20,7 +20,7 @@ const QVector<QString> PlantChoose::name = {"SunFlower",
                                             "DoomShroom",
                                             "Chomper"};
 const QVector<int> PlantChoose::cost = {50, 100, 150, 50, 175, 25, 200, 125, 150};
-const QVector<int> PlantChoose::cool = {227, 227, 606, 606, 227, 606, 227, 1000, 227};
+const QVector<int> PlantChoose::cool = {227, 227, 606, 606, 227, 606, 227, 1000, 227};//1000
 
 PlantChoose::PlantChoose(){
     setZValue(102);

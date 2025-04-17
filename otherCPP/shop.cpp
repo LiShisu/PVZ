@@ -2,6 +2,7 @@
 #include "otherH/map.h"
 #include "otherH/plantChoose.h"
 #include "plantH/chomper.h"
+#include "sceneH/scenePlay.h"
 
 Shop::Shop()
 {
@@ -100,6 +101,12 @@ void Shop::addPlant(QString s, QPointF pos)
     }
     if (plant == nullptr) return;
     plant->setPos(pos);
+    ScenePlay *scenePlay = qobject_cast<ScenePlay*>(scene());
+    if (!scenePlay->daytime)
+        plant->setDaytime(1);
+    else {
+        plant->setDaytime(0);
+    }
     scene()->addItem(plant);
     m->setPosZ(plant,pos);
     QList<QGraphicsItem *> child = childItems();
