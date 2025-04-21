@@ -12,12 +12,14 @@ public:
     //~ScenePlay() override;
     void addZombie();
     void checkLose();
+    void checkWin();
     void setState(int state);
     //bool getDaytime();//true白天；false黑夜
     bool daytime;//true白天；false黑夜
 
 private:
     int state;//0选择植物;1开始游戏
+    int countDown;//胜利倒计时
 };
 
 #endif // SCENEPLAY_H

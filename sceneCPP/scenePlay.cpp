@@ -18,6 +18,7 @@
 ScenePlay::ScenePlay(QString mapName,QObject *parent) : Scene(parent){
     setSound("qrc:/audio/awooga.mp3");
     setMap(":/images/"+mapName+".jpg");
+    countDown = 180*1000/33;
 
     if (mapName == "map0")
         daytime=true;
@@ -142,6 +143,32 @@ void ScenePlay::checkLose()
     static int counter = 0;
     Button* button = qgraphicsitem_cast<Button *>(items(QPointF(970, 20)).at(0));
     if (++counter >= time)
+    {
+        counter = 0;
+        const QList<QGraphicsItem *> items = this->items();
+        foreach (QGraphicsItem *item, items)
+            if (item->type() == Zombie::Type && item->x() < 200)
+            {
+                QPixmap lose(":/images/ZombiesWon.png");
+                QGraphicsItem *item = addPixmap(lose);
+                item->setPos(336, 92);
+                item->setZValue(101);
+                advance();
+                timer->stop();
+                button->setFlag(false);
+                sound->setSource(QUrl("qrc:/losemusic.mp3"));
+                sound->play();
+                return;
+            }
+    }
+}
+
+void ScenePlay::checkWin()
+{
+    //static int time = 1 * 1000 / 33;
+    static int counter = 0;
+    Button* button = qgraphicsitem_cast<Button *>(items(QPointF(970, 20)).at(0));
+    if (++counter >= countDown)
     {
         counter = 0;
         const QList<QGraphicsItem *> items = this->items();

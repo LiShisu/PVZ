@@ -120,4 +120,4 @@ RESOURCES += \
     images.qrc
 
 RC_ICONS += \
-    PVZ.ico
+    ICO.ico

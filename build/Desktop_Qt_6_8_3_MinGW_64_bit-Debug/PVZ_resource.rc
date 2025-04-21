@@ -1,6 +1,6 @@
 #include <windows.h>
 
-IDI_ICON1	ICON	"D:/object-oriented-experiment/PVZ/PVZ.ico"
+IDI_ICON1	ICON	"D:/object-oriented-experiment/PVZ/ICO.ico"
 
 VS_VERSION_INFO VERSIONINFO
 	FILEVERSION 0,0,0,0

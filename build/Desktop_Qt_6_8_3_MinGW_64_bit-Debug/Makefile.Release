@@ -5424,18 +5424,7 @@ release/plant.o: ../../plantCPP/plant.cpp ../../plantH/plant.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtWidgets/qwizard.h \
 		../../zombieH/zombie.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtGui/QPainterPath \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtCore/QTimer \
-		../../sceneH/scenePlay.h \
-		../../sceneH/scene.h \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/QMediaPlayer \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qmediaplayer.h \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtmultimediaglobal.h \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtmultimedia-config.h \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtmultimediaexports.h \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtaudio.h \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qaudio.h \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/QAudioOutput \
-		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qaudiooutput.h
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtCore/QTimer
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o release/plant.o ../../plantCPP/plant.cpp
 
 release/chomper.o: ../../plantCPP/chomper.cpp ../../plantH/chomper.h \
@@ -17837,7 +17826,18 @@ release/shop.o: ../../otherCPP/shop.cpp ../../otherH/shop.h \
 		../../otherH/shovel.h \
 		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtWidgets/QGraphicsSceneDragDropEvent \
 		../../otherH/plantChoose.h \
-		../../plantH/chomper.h
+		../../plantH/chomper.h \
+		../../sceneH/scenePlay.h \
+		../../sceneH/scene.h \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/QMediaPlayer \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qmediaplayer.h \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtmultimediaglobal.h \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtmultimedia-config.h \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtmultimediaexports.h \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qtaudio.h \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qaudio.h \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/QAudioOutput \
+		../../../../../../Qt6.8.3/6.8.3/mingw_64/include/QtMultimedia/qaudiooutput.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o release/shop.o ../../otherCPP/shop.cpp
 
 release/sun.o: ../../otherCPP/sun.cpp ../../otherH/sun.h \
