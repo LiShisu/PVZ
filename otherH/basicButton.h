@@ -10,11 +10,13 @@ public:
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
     //void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
     void setImage(QString url);
+    void setText(QString text);
 
 protected:
     QPixmap *image;
     int width;
     int height;
+    QString text;
 };
 
 #endif // BASICBUTTON_H

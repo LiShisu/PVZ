@@ -16,7 +16,7 @@ void AdventureButton2::mousePressEvent(QGraphicsSceneMouseEvent *event){
         qDebug() << "mainWindow对象转换失败或未找到";
         return;
     }
-    QTimer::singleShot(300,[mainWindow](){
+    QTimer::singleShot(300,mainWindow,[mainWindow](){
         mainWindow->changeScene("map1");
     });
     update();

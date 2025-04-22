@@ -2,7 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include <QGraphicsScene>
+#include "sceneH/scene.h"
 #include <QGraphicsView>
 #include <QMediaPlayer>
 #include <QAudioOutput>
@@ -12,6 +12,7 @@ class MainWindow : public QMainWindow
 {
     Q_OBJECT
 public:
+    enum {LIBRARY,STARTSCENE};
     explicit MainWindow(QWidget *parent = nullptr);
     /*
      * explicit 的作用
@@ -19,10 +20,10 @@ public:
      * 单参数构造函数：通常用于单参数构造函数，以避免意外的类型转换。
      */
     ~MainWindow() override;
-public slots:
     void changeScene(QString map);
+    void changeOtherScene(int sceneStyle);
 private:
-    QGraphicsScene *scene;
+    Scene *scene;
     QGraphicsView *view;
 };
 

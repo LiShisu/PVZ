@@ -39,5 +39,5 @@ void Scene::setSound(QString url){
         sound->stop();
     sound->setSource(QUrl(url));
     sound->play();
-
+    sound->setLoops(QMediaPlayer::Infinite);
 }

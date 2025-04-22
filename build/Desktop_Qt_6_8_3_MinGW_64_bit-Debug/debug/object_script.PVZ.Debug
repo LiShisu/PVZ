@@ -2,8 +2,11 @@ debug/main.o
 debug/mainwindow.o
 debug/AdventureButton.o
 debug/AdventureButton2.o
+debug/backButton.o
 debug/basicButton.o
+debug/optionsMenuback.o
 debug/startButton.o
+debug/text.o
 debug/doomShroom.o
 debug/sunflower.o
 debug/plant.o
@@ -14,6 +17,7 @@ debug/cherrybomb.o
 debug/repeater.o
 debug/snowpea.o
 debug/potatomine.o
+debug/library.o
 debug/scene.o
 debug/scenePlay.o
 debug/startScene.o
@@ -40,6 +44,7 @@ debug/qrc_audio.o
 debug/qrc_fonts.o
 debug/qrc_images.o
 debug/moc_mainwindow.o
+debug/moc_library.o
 debug/moc_scene.o
 debug/moc_scenePlay.o
 debug/moc_startScene.o

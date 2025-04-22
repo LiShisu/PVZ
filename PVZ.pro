@@ -33,8 +33,11 @@ SOURCES += \
     mainwindow.cpp \
     otherCPP/AdventureButton.cpp \
     otherCPP/AdventureButton2.cpp \
+    otherCPP/backButton.cpp \
     otherCPP/basicButton.cpp \
+    otherCPP/optionsMenuback.cpp \
     otherCPP/startButton.cpp \
+    otherCPP/text.cpp \
     plantCPP/doomShroom.cpp \
     plantCPP/sunflower.cpp \
     plantCPP/plant.cpp \
@@ -45,6 +48,7 @@ SOURCES += \
     plantCPP/repeater.cpp \
     plantCPP/snowpea.cpp \
     plantCPP/potatomine.cpp \
+    sceneCPP/library.cpp \
     sceneCPP/scene.cpp \
     sceneCPP/scenePlay.cpp \
     sceneCPP/startScene.cpp \
@@ -73,9 +77,12 @@ HEADERS += \
     mainwindow.h \
     otherH/AdventureButton.h \
     otherH/AdventureButton2.h \
+    otherH/backButton.h \
     otherH/basicButton.h \
+    otherH/optionsMenuback.h \
     otherH/plantChoose.h \
     otherH/startButton.h \
+    otherH/text.h \
     plantH/doomShroom.h \
     plantH/sunflower.h \
     plantH/plant.h \
@@ -86,6 +93,7 @@ HEADERS += \
     plantH/repeater.h \
     plantH/snowpea.h \
     plantH/potatomine.h \
+    sceneH/library.h \
     sceneH/scene.h \
     sceneH/scenePlay.h \
     sceneH/startScene.h \

@@ -1,10 +1,11 @@
-#include "../otherH/button.h"
+#include "otherH/button.h"
+#include "otherH/optionsMenuback.h"
 
 Button::Button(QMediaPlayer *s, QTimer *t)
 {
     sound = s;
     timer = t;
-    flag = true;
+    flag = false;
 }
 
 QRectF Button::boundingRect() const
@@ -39,11 +40,18 @@ void Button::mousePressEvent(QGraphicsSceneMouseEvent *event)
         {
             sound->stop();
             timer->stop();
+            OptionsMenuback *menu = new OptionsMenuback;
+            menu->setPos(400,100);
+            scene()->addItem(menu);
+
         }
         else
         {
             sound->play();
             timer->start();
+            OptionsMenuback* menu = qgraphicsitem_cast<OptionsMenuback*>(scene()->items(QPointF(400,100)).at(0));
+            scene()->removeItem(menu);
+            delete menu;
         }
     }
     update();

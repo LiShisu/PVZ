@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 #include "sceneH/scenePlay.h"
 #include "sceneH/startScene.h"
+#include "sceneH/library.h"
 #include <QMediaPlayer>
 #include <QAudioOutput>
 #include <QTime>
@@ -42,7 +43,29 @@ void MainWindow::changeScene(QString map){
     QGraphicsScene *oldScene = nullptr;
     if (view->scene())
         oldScene = view->scene();
-    scene = new ScenePlay(map);
+    scene = new ScenePlay(map,this);
+    view->setScene(scene);
+    if (oldScene)
+        oldScene->deleteLater();
+}
+
+void MainWindow::changeOtherScene(int sceneStyle){
+    qDebug() << "Scene changed Library";
+    QGraphicsScene *oldScene = nullptr;
+    if (view->scene())
+        oldScene = view->scene();
+
+    switch (sceneStyle) {
+    case LIBRARY:
+        scene = new Library(this);
+        break;
+    case STARTSCENE:
+        scene = new StartScene(this);
+        break;
+    default:
+        break;
+    }
+
     view->setScene(scene);
     if (oldScene)
         oldScene->deleteLater();

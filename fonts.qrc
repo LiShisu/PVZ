@@ -1,5 +1,6 @@
 <RCC>
     <qresource prefix="/">
         <file>fonts/PublicPixel.otf</file>
+        <file>fonts/fusion-pixel-10px-proportional-zh_hans.otf</file>
     </qresource>
 </RCC>
