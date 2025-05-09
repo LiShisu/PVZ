@@ -15,15 +15,9 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     //uint 是无符号整数类型（unsigned int）。
     //将 secsTo 返回的秒数差转换为 uint 类型，以确保种子是一个无符号整数值。
 
-    scenes.insert(STARTSCENE,new StartScene(this));
-    scenes.insert(LIBRARY,new Library(this));
-    scenes.insert(WHITEGAME,new ScenePlay("map0",this));
-    scenes.insert(DARKGAME,new ScenePlay("map1",this));
-    scenes.insert(PLANTLIBRARY,new PlantLibrary(this));
-    scenes.insert(ZOMBIELIBRARY,new ZombieLibrary(this));
+    scene = nullptr;
 
-    scene = scenes[STARTSCENE];
-    scene->start();
+    scene = new StartScene(this);
 
     view = new QGraphicsView(scene, this);
     view->resize(902, 602);
@@ -42,20 +36,42 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
 
 MainWindow::~MainWindow()
 {
+    delete scene;
     delete view;
     view = nullptr;
     scene = nullptr;
 
-    for (auto it = scenes.begin();it != scenes.end();++it){
-        delete it.value();
-    }
-    scenes.clear();
 }
 
 void MainWindow::changeScene(SceneType sceneStyle){
     qDebug() << "Scene changed";
-    scene->end();
-    scene = scenes[sceneStyle];
-    scene->start();
+
+    delete scene;
+    scene = nullptr;
+
+    switch (sceneStyle) {
+    case STARTSCENE:
+        scene = new StartScene(this);
+        break;
+    case LIBRARY:
+        scene = new Library(this);
+        break;
+    case WHITEGAME:
+        scene = new ScenePlay("map0",this);
+        break;
+    case DARKGAME:
+        scene = new ScenePlay("map1",this);
+        break;
+    case PLANTLIBRARY:
+        scene = new PlantLibrary(this);
+        break;
+    case ZOMBIELIBRARY:
+        scene = new ZombieLibrary(this);
+        break;
+    default:
+        qDebug()<<"无该场景";
+        return;
+    }
+
     view->setScene(scene);
 }

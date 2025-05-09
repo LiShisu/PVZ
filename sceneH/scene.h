@@ -12,8 +12,7 @@ public:
     virtual ~Scene();
     void setMap(QString url);
     void setSound(QString url);
-    virtual void start();
-    virtual void end();
+
 protected:
     QPixmap *map;
     QMediaPlayer *sound;

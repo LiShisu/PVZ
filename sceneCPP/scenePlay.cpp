@@ -24,6 +24,7 @@ ScenePlay::ScenePlay(QString mapName,QObject *parent) : Scene(parent){
     zombieNum = 1;
 
     timer = new QTimer;
+    timer->start(33);
 
     if (mapName == "map0")
         daytime=true;
@@ -148,7 +149,8 @@ void ScenePlay::checkLose()
                 advance();
                 timer->stop();
                 button->setFlag(false);
-                setSound("losemusic");
+                sound->setSource(QUrl("qrc:/audio/losemusic.mp3"));
+                sound->setLoops(QMediaPlayer::Once);
                 sound->play();
                 return;
             }
@@ -170,14 +172,15 @@ void ScenePlay::checkWin()
             if (item->type() == Zombie::Type)
                 return;
         QPixmap win(":/images/GameVictory.png");
-        QGraphicsItem *item = addPixmap(win.scaled(200,200));
-        item->setPos(336, 92);
+        QGraphicsItem *item = addPixmap(win.scaled(400,250));
+        item->setPos(350, 100);
         item->setZValue(101);
         addItem(item);
         advance();
         timer->stop();
-        //button->setFlag(false);
-        setSound("winmusic");
+        button->setFlag(false);
+        sound->setSource(QUrl("qrc:/audio/winmusic.mp3"));
+        sound->setLoops(QMediaPlayer::Once);
         sound->play();
         return;
     }
@@ -185,14 +188,4 @@ void ScenePlay::checkWin()
 
 void ScenePlay::setState(int state){
     this->state = state;
-}
-
-void ScenePlay::start(){
-    sound->play();
-    timer->start(33);
-}
-
-void ScenePlay::end(){
-    sound->stop();
-    timer->stop();
 }

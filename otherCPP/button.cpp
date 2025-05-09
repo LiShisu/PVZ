@@ -39,9 +39,17 @@ void Button::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QW
 
 void Button::mousePressEvent(QGraphicsSceneMouseEvent *event)
 {
-    if (flag == false) return;
-    if (event->button() == Qt::LeftButton)
+    if (event->button() == Qt::LeftButton)//鼠标左键
     {
+        if (flag == false) {
+            if (timer->isActive())
+                return;
+            OptionsMenuback *menu = new OptionsMenuback;
+            menu->setPos(400,100);
+            scene()->addItem(menu);
+            return;
+        }
+
         if (timer->isActive())
         {
             sound->stop();

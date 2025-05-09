@@ -24,7 +24,6 @@ public:
 private:
     Scene *scene;
     QGraphicsView *view;
-    QMap<int,Scene*> scenes;
 };
 
 #endif // MAINWINDOW_H

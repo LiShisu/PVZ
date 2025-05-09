@@ -65,12 +65,5 @@ void Scene::setSound(QString url){
     sound->setSource(QUrl("qrc:/audio/"+url+".mp3"));
     //sound->play();
     sound->setLoops(QMediaPlayer::Infinite);
-}
-
-void Scene::start(){
     sound->play();
-}
-
-void Scene::end(){
-    sound->stop();
 }

@@ -10,9 +10,7 @@ class ScenePlay : public Scene{
 public:
     ScenePlay(QString map, QObject *parent = nullptr);
     ~ScenePlay();
-    //~ScenePlay() override;
-    void start() override;
-    void end() override;
+
     void addZombie();
     void checkLose();
     void checkWin();
