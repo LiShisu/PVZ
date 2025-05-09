@@ -88,8 +88,6 @@
         <file>images/MainMenu.png</file>
         <file>images/Adventure_1.png</file>
         <file>images/map1.jpg</file>
-        <file>images/Almanac_PlantBack.jpg</file>
-        <file>images/Almanac_ZombieBack.jpg</file>
         <file>images/Almanac_ZombieCard.png</file>
         <file>images/load.jpg</file>
         <file>images/Almanac_PlantCard.png</file>
@@ -99,5 +97,17 @@
         <file>images/OptionsMenuback.png</file>
         <file>images/zombieIsComing.png</file>
         <file>images/Almanac_IndexBack.png</file>
+        <file>images/zombie.png</file>
+        <file>images/AlmanacPlantBack.jpg</file>
+        <file>images/AlmanacZombieBack.jpg</file>
+        <file>images/FlagZombie.png</file>
+        <file>images/FootballZombie.png</file>
+        <file>images/NewsPaperZombie.png</file>
+        <file>images/PoleVaultingZombie.png</file>
+        <file>images/ScreenZombie.png</file>
+        <file>images/BucketZombie.png</file>
+        <file>images/BasicZombie.png</file>
+        <file>images/ConeZombie.png</file>
+        <file>images/GameVictory.png</file>
     </qresource>
 </RCC>

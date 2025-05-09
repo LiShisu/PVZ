@@ -1,5 +1,5 @@
-#include "../otherH/card.h"
-#include "../otherH/shop.h"
+#include "otherH/card.h"
+#include "otherH/shop.h"
 
 
 Card::Card(QString s, int cost, int cool){
@@ -8,7 +8,7 @@ Card::Card(QString s, int cost, int cool){
     this->cool = cool;
     counter = 0;
     state = 0;
-    //setSelected(false);
+    //setSelected(false);//	项的当前选中状态	不改变交互能力，仅取消选中状态
     setFlag(QGraphicsItem::ItemIsSelectable, true);
     setAcceptHoverEvents(true);
 }
@@ -22,7 +22,7 @@ Card::Card(const Card& other){
     cool = other.cool;
     counter = 0;
     state = 2;
-    setFlag(QGraphicsItem::ItemIsSelectable, false);
+    setFlag(QGraphicsItem::ItemIsSelectable, false);//项的可选中能力	禁止用户选中项
 }
 
 QRectF Card::boundingRect() const

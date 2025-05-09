@@ -17,7 +17,7 @@ void AdventureButton2::mousePressEvent(QGraphicsSceneMouseEvent *event){
         return;
     }
     QTimer::singleShot(300,mainWindow,[mainWindow](){
-        mainWindow->changeScene("map1");
+        mainWindow->changeScene(MainWindow::DARKGAME);
     });
     update();
 }

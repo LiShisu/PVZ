@@ -1,10 +1,20 @@
 #include "otherH/optionsMenuback.h"
+#include "otherH/button.h"
 #include "otherH/backButton.h"
 
 OptionsMenuback::OptionsMenuback(){
-    BackButton *back = new BackButton;
+    setZValue(103);
+
+    BackButton *back = new BackButton(MainWindow::STARTSCENE);
     back->setPos(137,161);
     back->setParentItem(this);
+    /*
+    Button *b = qgraphicsitem_cast<Button *>(scene()->items(QPointF(970, 20)).at(0));
+    Button *button = new Button(*b);
+    button->setPos(137,200);
+    button->setParentItem(this);
+    */
+
 }
 
 QRectF OptionsMenuback::boundingRect() const{

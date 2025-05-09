@@ -12,7 +12,7 @@ class MainWindow : public QMainWindow
 {
     Q_OBJECT
 public:
-    enum {LIBRARY,STARTSCENE};
+    enum SceneType {STARTSCENE,WHITEGAME,DARKGAME,LIBRARY,PLANTLIBRARY,ZOMBIELIBRARY};
     explicit MainWindow(QWidget *parent = nullptr);
     /*
      * explicit 的作用
@@ -20,11 +20,11 @@ public:
      * 单参数构造函数：通常用于单参数构造函数，以避免意外的类型转换。
      */
     ~MainWindow() override;
-    void changeScene(QString map);
-    void changeOtherScene(int sceneStyle);
+    void changeScene(SceneType sceneStyle);
 private:
     Scene *scene;
     QGraphicsView *view;
+    QMap<int,Scene*> scenes;
 };
 
 #endif // MAINWINDOW_H

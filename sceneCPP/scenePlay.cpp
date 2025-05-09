@@ -13,12 +13,17 @@
 #include "zombieH/footballzombie.h"
 #include "zombieH/flagzombie.h"
 #include "zombieH/newspaperzombie.h"
+#include "zombieH/polevaultingzombie.h"
 
 
 ScenePlay::ScenePlay(QString mapName,QObject *parent) : Scene(parent){
-    setSound("qrc:/audio/awooga.mp3");
-    setMap(":/images/"+mapName+".jpg");
+    setSound("awooga");
+    setMap(mapName+".jpg");
+    setSceneRect(150, 0, 900, 600);
     countDown = 180*1000/33;
+    zombieNum = 1;
+
+    timer = new QTimer;
 
     if (mapName == "map0")
         daytime=true;
@@ -50,52 +55,35 @@ ScenePlay::ScenePlay(QString mapName,QObject *parent) : Scene(parent){
         Mower *mower = new Mower;
         mower->setPos(210, 130 + 98 * i);
         addItem(mower);
-    }
-
-    setSceneRect(150, 0, 900, 600);
-    /*
-     * 场景的默认坐标系原点 (0, 0) 位于场景的左上角。通过设置 setSceneRect(150, 0, 900, 600)，实际将场景的“活动区域”偏移到以 (150, 0) 为左上角的范围内。
-     * 当关联的 QGraphicsView 未手动设置显示区域时，默认会尝试显示 sceneRect 定义的整个范围。
-     * 即使设置了 sceneRect，仍可通过 QGraphicsView::setSceneRect() 让视图显示任意区域。
-     *
-     * 视图1显示左上角，视图2显示右下角
-     * view1->setSceneRect(0, 0, 50, 50);
-     * view2->setSceneRect(50, 50, 50, 50);
-     *
-     * 一个 Scene 可以被多个 View 同时观察，每个 View 可以独立操作（如显示不同区域或缩放级别）。
-     *
-     * // 将视图中的点转换为场景坐标
-     * QPoint viewPos(10, 20);
-     * QPointF scenePos = view->mapToScene(viewPos);
-     * // 将场景坐标转换为视图坐标
-     * QPointF scenePos(100, 150);
-     * QPoint viewPos = view->mapFromScene(scenePos).toPoint();
-     *
-     * 坐标类型	   参考系            影响变换           应用场景
-     * 场景坐标	场景原点 (0,0)	不受视图变换影响	  全局定位、逻辑计算
-     * 视图坐标	视图窗口左上角	   受视图缩放、滚动影响	  用户交互事件处理（如鼠标点击）
-     */
+    } 
 
     connect(timer, &QTimer::timeout, this, &QGraphicsScene::advance);
     //作用：将定时器的 timeout 信号连接到场景的 advance 方法。
     //效果：定时器超时时，场景中的所有项都会调用 advance 方法，更新它们的状态。
     connect(timer, &QTimer::timeout, this, &ScenePlay::addZombie);
     connect(timer, &QTimer::timeout, this, &ScenePlay::checkLose);
+    connect(timer, &QTimer::timeout, this, &ScenePlay::checkWin);
+
     connect(sound, &QMediaPlayer::positionChanged, this, [&](qint64 position)
             {
                 if (position >= sound->duration())
                 {
                     // 开场音效播放完毕，开始播放背景音乐
-                    sound->setSource(QUrl("qrc:/audio/Faster.mp3"));
-                    sound->setLoops(QMediaPlayer::Infinite); // 设置背景音乐无限循环
+                    setSound("Faster");
                     sound->play();
+                    disconnect(sound, &QMediaPlayer::positionChanged, this, nullptr);
                 }
             });
 }
 
+ScenePlay::~ScenePlay(){
+    delete timer;
+    timer = nullptr;
+}
+
 void ScenePlay::addZombie()
 {
-    if (state == 0) return;
+    if (state == 0 || zombieNum == 0) return;
 
     static int low = 4;
     static int high = 8;
@@ -120,12 +108,14 @@ void ScenePlay::addZombie()
             zombie = new NewsPaperZombie;
         else if (type < 55)
             zombie = new FlagZombie;
-        else if (type < 70)
+        else if (type < 60)
             zombie = new ConeZombie;
-        else if (type < 80)
+        else if (type < 70)
             zombie = new BucketZombie;
-        else if (type < 90)
+        else if (type < 80)
             zombie = new ScreenZombie;
+        else if (type < 90)
+            zombie = new PoleVaultingZombie;
         else
             zombie = new FootballZombie;
         QPointF pos(1028, 130 + 98 * i);
@@ -133,6 +123,7 @@ void ScenePlay::addZombie()
         Map* m = qgraphicsitem_cast<Map*>(items(QPointF(618, 326)).at(0));
         m->setPosZ(zombie,pos);
         addItem(zombie);
+        zombieNum--;
         update();
     }
 }
@@ -153,10 +144,11 @@ void ScenePlay::checkLose()
                 QGraphicsItem *item = addPixmap(lose);
                 item->setPos(336, 92);
                 item->setZValue(101);
+                addItem(item);
                 advance();
                 timer->stop();
                 button->setFlag(false);
-                sound->setSource(QUrl("qrc:/losemusic.mp3"));
+                setSound("losemusic");
                 sound->play();
                 return;
             }
@@ -165,30 +157,42 @@ void ScenePlay::checkLose()
 
 void ScenePlay::checkWin()
 {
-    //static int time = 1 * 1000 / 33;
+    if (zombieNum != 0) return;
+
+    static int time = 1 * 1000 / 33;
     static int counter = 0;
     Button* button = qgraphicsitem_cast<Button *>(items(QPointF(970, 20)).at(0));
-    if (++counter >= countDown)
+    if (++counter >= time)
     {
         counter = 0;
         const QList<QGraphicsItem *> items = this->items();
         foreach (QGraphicsItem *item, items)
-            if (item->type() == Zombie::Type && item->x() < 200)
-            {
-                QPixmap lose(":/images/ZombiesWon.png");
-                QGraphicsItem *item = addPixmap(lose);
-                item->setPos(336, 92);
-                item->setZValue(101);
-                advance();
-                timer->stop();
-                button->setFlag(false);
-                sound->setSource(QUrl("qrc:/losemusic.mp3"));
-                sound->play();
+            if (item->type() == Zombie::Type)
                 return;
-            }
+        QPixmap win(":/images/GameVictory.png");
+        QGraphicsItem *item = addPixmap(win.scaled(200,200));
+        item->setPos(336, 92);
+        item->setZValue(101);
+        addItem(item);
+        advance();
+        timer->stop();
+        //button->setFlag(false);
+        setSound("winmusic");
+        sound->play();
+        return;
     }
 }
 
 void ScenePlay::setState(int state){
     this->state = state;
+}
+
+void ScenePlay::start(){
+    sound->play();
+    timer->start(33);
+}
+
+void ScenePlay::end(){
+    sound->stop();
+    timer->stop();
 }

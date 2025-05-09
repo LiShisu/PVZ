@@ -1,8 +1,8 @@
 #include "../otherH/shop.h"
 #include "otherH/map.h"
-#include "otherH/plantChoose.h"
 #include "plantH/chomper.h"
 #include "sceneH/scenePlay.h"
+#include "sceneH/plantLibrary.h"
 
 Shop::Shop()
 {
@@ -76,9 +76,9 @@ void Shop::addPlant(QString s, QPointF pos)
         if (item->type() == Plant::Type)
             return;
     Map* m = qgraphicsitem_cast<Map*>(scene()->items(QPointF(618, 326)).at(0));
-    sun -= PlantChoose::cost[PlantChoose::map[s]];
+    sun -= PlantLibrary::cost[PlantLibrary::map[s]];
     Plant *plant = nullptr;
-    switch (PlantChoose::map[s])
+    switch (PlantLibrary::map[s])
     {
     case 0:
         plant = new SunFlower; break;

@@ -1,26 +1,7 @@
 #include "../otherH/plantChoose.h"
 #include "otherH/card.h"
+#include "sceneH/plantLibrary.h"
 
-const QMap<QString, int> PlantChoose::map = {{"SunFlower", 0},
-                                            {"Peashooter", 1},
-                                            {"CherryBomb", 2},
-                                            {"WallNut", 3},
-                                            {"SnowPea", 4},
-                                            {"PotatoMine", 5},
-                                            {"Repeater", 6},
-                                             {"DoomShroom", 7},
-                                             {"Chomper",8}};
-const QVector<QString> PlantChoose::name = {"SunFlower",
-                                            "Peashooter",
-                                            "CherryBomb",
-                                            "WallNut",
-                                            "SnowPea",
-                                            "PotatoMine",
-                                            "Repeater",
-                                            "DoomShroom",
-                                            "Chomper"};
-const QVector<int> PlantChoose::cost = {50, 100, 150, 50, 175, 25, 200, 125, 150};
-const QVector<int> PlantChoose::cool = {227, 227, 606, 606, 227, 606, 227, 1000, 227};//1000
 
 PlantChoose::PlantChoose(){
     setZValue(102);
@@ -28,10 +9,10 @@ PlantChoose::PlantChoose(){
     Card *card = nullptr;
     int j = -1;
     int r = 0;
-    for (int i = 0; i < name.size(); ++i,++r)
+    for (int i = 0; i < PlantLibrary::name.size(); ++i,++r)
     {
         if (i % 8 == 0) { j++; r=0;}
-        card = new Card(name[i],cost[i],cool[i]);
+        card = new Card(PlantLibrary::name[i],PlantLibrary::cost[i],PlantLibrary::cool[i]);
         card->setParentItem(this);
         card->setPos(47 + 52.8 * r, 74 + 75 * j);
         // 水平缩放 80%，垂直缩放 60%

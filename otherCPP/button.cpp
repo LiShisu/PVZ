@@ -8,6 +8,12 @@ Button::Button(QMediaPlayer *s, QTimer *t)
     flag = false;
 }
 
+Button::Button(const Button& other){
+    sound = other.sound;
+    timer = other.timer;
+    flag = true;
+}
+
 QRectF Button::boundingRect() const
 {
     return QRectF(-80, -20, 160, 40);

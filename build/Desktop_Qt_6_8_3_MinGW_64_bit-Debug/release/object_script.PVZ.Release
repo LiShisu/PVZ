@@ -4,9 +4,15 @@ release/AdventureButton.o
 release/AdventureButton2.o
 release/backButton.o
 release/basicButton.o
+release/introCard.o
+release/libraryItem.o
 release/optionsMenuback.o
+release/plantIntroCard.o
+release/plantLibraryButton.o
 release/startButton.o
 release/text.o
+release/zombieIntroCard.o
+release/zombieLibraryButton.o
 release/doomShroom.o
 release/sunflower.o
 release/plant.o
@@ -18,9 +24,11 @@ release/repeater.o
 release/snowpea.o
 release/potatomine.o
 release/library.o
+release/plantLibrary.o
 release/scene.o
 release/scenePlay.o
 release/startScene.o
+release/zomieLibrary.o
 release/flagzombie.o
 release/newspaperzombie.o
 release/polevaultingzombie.o

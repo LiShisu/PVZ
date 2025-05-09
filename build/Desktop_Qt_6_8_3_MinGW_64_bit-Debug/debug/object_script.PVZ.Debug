@@ -4,9 +4,15 @@ debug/AdventureButton.o
 debug/AdventureButton2.o
 debug/backButton.o
 debug/basicButton.o
+debug/introCard.o
+debug/libraryItem.o
 debug/optionsMenuback.o
+debug/plantIntroCard.o
+debug/plantLibraryButton.o
 debug/startButton.o
 debug/text.o
+debug/zombieIntroCard.o
+debug/zombieLibraryButton.o
 debug/doomShroom.o
 debug/sunflower.o
 debug/plant.o
@@ -18,9 +24,11 @@ debug/repeater.o
 debug/snowpea.o
 debug/potatomine.o
 debug/library.o
+debug/plantLibrary.o
 debug/scene.o
 debug/scenePlay.o
 debug/startScene.o
+debug/zomieLibrary.o
 debug/flagzombie.o
 debug/newspaperzombie.o
 debug/polevaultingzombie.o

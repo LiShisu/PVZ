@@ -35,9 +35,15 @@ SOURCES += \
     otherCPP/AdventureButton2.cpp \
     otherCPP/backButton.cpp \
     otherCPP/basicButton.cpp \
+    otherCPP/introCard.cpp \
+    otherCPP/libraryItem.cpp \
     otherCPP/optionsMenuback.cpp \
+    otherCPP/plantIntroCard.cpp \
+    otherCPP/plantLibraryButton.cpp \
     otherCPP/startButton.cpp \
     otherCPP/text.cpp \
+    otherCPP/zombieIntroCard.cpp \
+    otherCPP/zombieLibraryButton.cpp \
     plantCPP/doomShroom.cpp \
     plantCPP/sunflower.cpp \
     plantCPP/plant.cpp \
@@ -49,9 +55,11 @@ SOURCES += \
     plantCPP/snowpea.cpp \
     plantCPP/potatomine.cpp \
     sceneCPP/library.cpp \
+    sceneCPP/plantLibrary.cpp \
     sceneCPP/scene.cpp \
     sceneCPP/scenePlay.cpp \
     sceneCPP/startScene.cpp \
+    sceneCPP/zomieLibrary.cpp \
     zombieCPP/flagzombie.cpp \
     zombieCPP/newspaperzombie.cpp \
     zombieCPP/polevaultingzombie.cpp \
@@ -79,10 +87,16 @@ HEADERS += \
     otherH/AdventureButton2.h \
     otherH/backButton.h \
     otherH/basicButton.h \
+    otherH/introCard.h \
+    otherH/libraryItem.h \
     otherH/optionsMenuback.h \
     otherH/plantChoose.h \
+    otherH/plantIntroCard.h \
+    otherH/plantLibraryButton.h \
     otherH/startButton.h \
     otherH/text.h \
+    otherH/zombieIntroCard.h \
+    otherH/zombieLibraryButton.h \
     plantH/doomShroom.h \
     plantH/sunflower.h \
     plantH/plant.h \
@@ -94,9 +108,11 @@ HEADERS += \
     plantH/snowpea.h \
     plantH/potatomine.h \
     sceneH/library.h \
+    sceneH/plantLibrary.h \
     sceneH/scene.h \
     sceneH/scenePlay.h \
     sceneH/startScene.h \
+    sceneH/zomieLibrary.h \
     zombieH/flagzombie.h \
     zombieH/newspaperzombie.h \
     zombieH/polevaultingzombie.h \

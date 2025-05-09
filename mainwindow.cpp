@@ -2,6 +2,8 @@
 #include "sceneH/scenePlay.h"
 #include "sceneH/startScene.h"
 #include "sceneH/library.h"
+#include "sceneH/plantLibrary.h"
+#include "sceneH/zomieLibrary.h"
 #include <QMediaPlayer>
 #include <QAudioOutput>
 #include <QTime>
@@ -13,7 +15,15 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     //uint 是无符号整数类型（unsigned int）。
     //将 secsTo 返回的秒数差转换为 uint 类型，以确保种子是一个无符号整数值。
 
-    scene = new StartScene(this);
+    scenes.insert(STARTSCENE,new StartScene(this));
+    scenes.insert(LIBRARY,new Library(this));
+    scenes.insert(WHITEGAME,new ScenePlay("map0",this));
+    scenes.insert(DARKGAME,new ScenePlay("map1",this));
+    scenes.insert(PLANTLIBRARY,new PlantLibrary(this));
+    scenes.insert(ZOMBIELIBRARY,new ZombieLibrary(this));
+
+    scene = scenes[STARTSCENE];
+    scene->start();
 
     view = new QGraphicsView(scene, this);
     view->resize(902, 602);
@@ -32,41 +42,20 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
 
 MainWindow::~MainWindow()
 {
-    delete scene;
     delete view;
     view = nullptr;
     scene = nullptr;
-}
 
-void MainWindow::changeScene(QString map){
-    qDebug() << "Scene changed";
-    QGraphicsScene *oldScene = nullptr;
-    if (view->scene())
-        oldScene = view->scene();
-    scene = new ScenePlay(map,this);
-    view->setScene(scene);
-    if (oldScene)
-        oldScene->deleteLater();
-}
-
-void MainWindow::changeOtherScene(int sceneStyle){
-    qDebug() << "Scene changed Library";
-    QGraphicsScene *oldScene = nullptr;
-    if (view->scene())
-        oldScene = view->scene();
-
-    switch (sceneStyle) {
-    case LIBRARY:
-        scene = new Library(this);
-        break;
-    case STARTSCENE:
-        scene = new StartScene(this);
-        break;
-    default:
-        break;
+    for (auto it = scenes.begin();it != scenes.end();++it){
+        delete it.value();
     }
+    scenes.clear();
+}
 
+void MainWindow::changeScene(SceneType sceneStyle){
+    qDebug() << "Scene changed";
+    scene->end();
+    scene = scenes[sceneStyle];
+    scene->start();
     view->setScene(scene);
-    if (oldScene)
-        oldScene->deleteLater();
 }

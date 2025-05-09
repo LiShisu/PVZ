@@ -4,10 +4,8 @@
 #include "otherH/text.h"
 
 StartScene::StartScene(QObject *parent) : Scene(parent){
-    setSound("qrc:/audio/LookupattheSky.mp3");
-    setMap(":/images/MainMenu.png");
-
-    setSceneRect(0, 0, 900, 600);
+    setSound("LookupattheSky");
+    setMap("MainMenu.png");
 
     AdventureButton * adButton1 = new AdventureButton;
     adButton1->setPos(470,70);
@@ -22,3 +20,4 @@ StartScene::StartScene(QObject *parent) : Scene(parent){
     library->setPos(660,490);
     addItem(library);
 }
+

@@ -33,7 +33,7 @@ void Text::mousePressEvent(QGraphicsSceneMouseEvent *event){
         return;
     }
     QTimer::singleShot(300,mainWindow,[mainWindow](){
-        mainWindow->changeOtherScene(MainWindow::LIBRARY);
+        mainWindow->changeScene(MainWindow::LIBRARY);
     });
 }
 
