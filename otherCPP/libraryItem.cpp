@@ -8,7 +8,7 @@
 LibraryItem::LibraryItem(QString s,int type){
     text = s;
     this->type = type;
-    setFlag(QGraphicsItem::ItemIsSelectable, true);
+    //setFlag(QGraphicsItem::ItemIsSelectable, true);
     setAcceptHoverEvents(true);
 }
 
@@ -21,7 +21,7 @@ void LibraryItem::paint(QPainter *painter, const QStyleOptionGraphicsItem *optio
     Q_UNUSED(widget)
     painter->drawPixmap(QRect(0, 0, 50, 50), QPixmap(":/images/" + text + ".png"));
     painter->setPen(Qt::NoPen);
-
+/*
     if (!isSelected()) return;
     QBrush brush(QColor(0, 0, 0, 100));
     painter->setBrush(brush);
@@ -29,10 +29,11 @@ void LibraryItem::paint(QPainter *painter, const QStyleOptionGraphicsItem *optio
         painter->drawRect(QRectF(0, 0, 50, 50));
     else
         painter->drawRect(QRectF(10, 0, 30, 50));
+*/
 }
 
 void LibraryItem::mousePressEvent(QGraphicsSceneMouseEvent *event){
-    setSelected(!isSelected());
+    //setSelected(!isSelected());
     event->accept();
     IntroCard *introCard = nullptr;
     if (!(scene()->items(QPointF(530,80))).empty())

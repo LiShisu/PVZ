@@ -21,7 +21,7 @@ ScenePlay::ScenePlay(QString mapName,QObject *parent) : Scene(parent){
     setMap(mapName+".jpg");
     setSceneRect(150, 0, 900, 600);
     countDown = 180*1000/33;
-    zombieNum = 1;
+    zombieNum = 20;
 
     timer = new QTimer;
     timer->start(33);
@@ -145,7 +145,6 @@ void ScenePlay::checkLose()
                 QGraphicsItem *item = addPixmap(lose);
                 item->setPos(336, 92);
                 item->setZValue(101);
-                addItem(item);
                 advance();
                 timer->stop();
                 button->setFlag(false);
@@ -175,7 +174,6 @@ void ScenePlay::checkWin()
         QGraphicsItem *item = addPixmap(win.scaled(400,250));
         item->setPos(350, 100);
         item->setZValue(101);
-        addItem(item);
         advance();
         timer->stop();
         button->setFlag(false);

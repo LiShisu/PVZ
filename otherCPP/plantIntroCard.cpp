@@ -4,6 +4,26 @@ PlantIntroCard::PlantIntroCard(QString image,QString intro){
     setBackGround("Almanac_PlantCard.png");
     setImage(image);
     setIntro(intro);
+
+    QGraphicsTextItem *textItem = new QGraphicsTextItem();
+    textItem->setPlainText(intro);
+    textItem->setParentItem(this);
+    textItem->setPos(30,230);
+    textItem->setTextWidth(280);
+    int fontId = QFontDatabase::addApplicationFont(":/fonts/fusion-pixel-10px-proportional-zh_hans.otf");
+    QStringList fontFamilies = QFontDatabase::applicationFontFamilies(fontId);
+    if (fontFamilies.isEmpty()) {qDebug()<<"无该字体"; return;}
+    QString fontFamily = fontFamilies.at(0);
+    QFont font(fontFamily, 10, QFont::Bold);
+    textItem->setFont(font);
+    textItem->setDefaultTextColor(Qt::black);
+    /*
+    QTextDocument *doc = textItem->document();
+    QTextOption option = doc->defaultTextOption();
+    option.setWrapMode(QTextOption::WordWrap);  // 按单词换行
+    doc->setDefaultTextOption(option);
+*/
+    textItem->setTextInteractionFlags(Qt::NoTextInteraction);  // 禁用编辑
 }
 
 void PlantIntroCard::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget){
