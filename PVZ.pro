@@ -35,6 +35,8 @@ SOURCES += \
     otherCPP/AdventureButton2.cpp \
     otherCPP/backButton.cpp \
     otherCPP/basicButton.cpp \
+    otherCPP/exitText.cpp \
+    otherCPP/goLibraryText.cpp \
     otherCPP/introCard.cpp \
     otherCPP/libraryItem.cpp \
     otherCPP/optionsMenuback.cpp \
@@ -55,6 +57,7 @@ SOURCES += \
     plantCPP/snowpea.cpp \
     plantCPP/potatomine.cpp \
     sceneCPP/library.cpp \
+    sceneCPP/manageScene.cpp \
     sceneCPP/plantLibrary.cpp \
     sceneCPP/scene.cpp \
     sceneCPP/scenePlay.cpp \
@@ -87,6 +90,8 @@ HEADERS += \
     otherH/AdventureButton2.h \
     otherH/backButton.h \
     otherH/basicButton.h \
+    otherH/exitText.h \
+    otherH/goLibraryText.h \
     otherH/introCard.h \
     otherH/libraryItem.h \
     otherH/optionsMenuback.h \
@@ -108,6 +113,7 @@ HEADERS += \
     plantH/snowpea.h \
     plantH/potatomine.h \
     sceneH/library.h \
+    sceneH/manageScene.h \
     sceneH/plantLibrary.h \
     sceneH/scene.h \
     sceneH/scenePlay.h \

@@ -12,6 +12,7 @@ public:
     virtual ~Scene();
     void setMap(QString url);
     void setSound(QString url);
+    //void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
 
 protected:
     QPixmap *map;

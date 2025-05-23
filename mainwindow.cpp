@@ -46,7 +46,7 @@ MainWindow::~MainWindow()
 void MainWindow::changeScene(SceneType sceneStyle){
     qDebug() << "Scene changed";
 
-    delete scene;
+    scene->deleteLater();
     scene = nullptr;
 
     switch (sceneStyle) {

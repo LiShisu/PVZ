@@ -1,4 +1,6 @@
 #include "sceneH/scene.h"
+#include <QDebug>
+#include <QGraphicsSceneMouseEvent>
 
 Scene::Scene(QObject *parent) : QGraphicsScene(parent){
     sound = new QMediaPlayer;
@@ -67,3 +69,10 @@ void Scene::setSound(QString url){
     sound->setLoops(QMediaPlayer::Infinite);
     sound->play();
 }
+
+/*
+void Scene::mousePressEvent(QGraphicsSceneMouseEvent *event) {
+    event->ignore();
+    qDebug()<< event->scenePos();
+}
+*/

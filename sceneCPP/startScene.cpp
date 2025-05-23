@@ -1,7 +1,8 @@
 #include "sceneH/startScene.h"
 #include "otherH/AdventureButton.h"
 #include "otherH/AdventureButton2.h"
-#include "otherH/text.h"
+#include "otherH/goLibraryText.h"
+#include "otherH/exitText.h"
 
 StartScene::StartScene(QObject *parent) : Scene(parent){
     setSound("LookupattheSky");
@@ -16,8 +17,12 @@ StartScene::StartScene(QObject *parent) : Scene(parent){
     adButton2->setRotation(4);
     addItem(adButton2);
 
-    Text *library = new Text;
+    GoLibraryText *library = new GoLibraryText;
     library->setPos(660,490);
     addItem(library);
+
+    ExitText *exit = new ExitText;
+    exit->setPos(743,514);
+    addItem(exit);
 }
 
