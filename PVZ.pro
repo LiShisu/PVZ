@@ -1,9 +1,3 @@
-#-------------------------------------------------
-#
-# Project created by QtCreator 2019-12-18T09:32:14
-#
-#-------------------------------------------------
-
 QT       += core gui multimedia
 QT       += multimedia
 # CONFIG += clazy
@@ -57,7 +51,6 @@ SOURCES += \
     plantCPP/snowpea.cpp \
     plantCPP/potatomine.cpp \
     sceneCPP/library.cpp \
-    sceneCPP/manageScene.cpp \
     sceneCPP/plantLibrary.cpp \
     sceneCPP/scene.cpp \
     sceneCPP/scenePlay.cpp \
@@ -113,7 +106,6 @@ HEADERS += \
     plantH/snowpea.h \
     plantH/potatomine.h \
     sceneH/library.h \
-    sceneH/manageScene.h \
     sceneH/plantLibrary.h \
     sceneH/scene.h \
     sceneH/scenePlay.h \

@@ -27,7 +27,7 @@ void Zombie::startHighlight()
     isHighlighted = true;
     highlightTimer.singleShot(150, [this](){
         isHighlighted = false;
-        update();
+        //update();
     });
     update();
 }

@@ -106,8 +106,8 @@ void SunFlower::dropEvent(QGraphicsSceneDragDropEvent *event){
         Shovel *shovel = qgraphicsitem_cast<Shovel *>(scene()->items(QPointF(830, 15))[0]);
         shovel->removePlant(pos);
         event->accept();
+        //update();
     }else event->ignore();
-    update();
 }
 
 void SunFlower::setDaytime(int d){
